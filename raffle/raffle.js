@@ -7,6 +7,8 @@ const count = document.querySelector('#count');
 const error = document.querySelector('#error');
 const status = document.querySelector('#status');
 const winners = document.querySelector('#winners');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let revealAnimation;
 const randomBuffer = new Uint32Array(1);
 
 function randomIndex(size) {
@@ -69,5 +71,12 @@ form.addEventListener('submit', (event) => {
     result.append(item);
   }
   winners.replaceChildren(result);
+  revealAnimation?.cancel();
+  if (!reducedMotion.matches) {
+    revealAnimation = winners.animate(
+      [{ opacity: 0.35, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 420, easing: 'cubic-bezier(.18,.72,.25,1)' }
+    );
+  }
   status.textContent = `从 ${entries.length} 位参与者中抽出 ${total} 位。`;
 });

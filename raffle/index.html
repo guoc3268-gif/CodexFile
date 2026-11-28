@@ -6,68 +6,109 @@
   <title>名单抽奖</title>
   <style>
     :root {
-      color-scheme: light;
-      --background: #f0eef9;
-      --paper: #ffffff;
-      --ink: #202038;
-      --muted: #595671;
-      --accent: #4732a8;
-      --ticket: #ffd56a;
+      color-scheme: dark;
+      --night: #150e25;
+      --panel: #241638;
+      --ink: #fff4ff;
+      --muted: #dbbfdf;
+      --gold: #ffda81;
+      --rose: #e98adb;
       font: 16px/1.6 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
       color: var(--ink);
-      background: var(--background);
+      background: var(--night);
     }
     * { box-sizing: border-box; }
     body { margin: 0; }
-    main { max-width: 74rem; margin: auto; padding: clamp(1rem, 5vw, 4rem); }
-    header { margin-bottom: clamp(1.25rem, 4vw, 2.5rem); }
-    h1 { margin: 0; font-size: clamp(2.75rem, 7vw, 5.25rem); line-height: 1.15; letter-spacing: -.055em; }
-    header p { margin: .65rem 0 0; color: var(--muted); }
-    .ticket { display: grid; grid-template-columns: 1.15fr 1fr; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 1.25rem 3rem #27204618; }
-    form, section { min-width: 0; padding: clamp(1.25rem, 4vw, 2.75rem); }
-    form { background: var(--paper); }
-    .label-row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; }
+    main { max-width: 76rem; margin: auto; padding: 0 clamp(1rem, 5vw, 4rem) 3rem; }
+    .hero {
+      display: grid;
+      place-content: center;
+      min-height: clamp(18rem, 43vw, 29rem);
+      padding: 2rem 1rem 4rem;
+      text-align: center;
+      background:
+        linear-gradient(180deg, #150e2520, #150e255c 50%, var(--night)),
+        url("stage.webp") center 48% / cover,
+        radial-gradient(ellipse at top, #69335e, var(--night));
+    }
+    h1 {
+      margin: 0;
+      color: var(--gold);
+      font: 900 clamp(3.2rem, 10vw, 7rem)/1.05 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+      letter-spacing: .05em;
+      text-shadow: 0 .07em .08em #160c27, 0 0 .55em #e76eb987;
+    }
+    header p { justify-self: center; margin: 1rem 0 0; text-shadow: 0 1px 4px #150e25; }
+    .ticket {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      margin-top: -2.75rem;
+      border: 1px solid #ac6c9f;
+      border-radius: 1.5rem;
+      box-shadow: 0 1rem 4rem #09040f90;
+    }
+    form, section { min-width: 0; padding: clamp(1.1rem, 4vw, 2.5rem); }
+    form { background: var(--panel); border-radius: 1.45rem 0 0 1.45rem; }
+    section {
+      position: relative;
+      overflow: hidden;
+      border-left: 1px solid #ac6c9f;
+      border-radius: 0 1.45rem 1.45rem 0;
+      background: radial-gradient(ellipse at 80% 0, #6e295a, transparent 75%), #321843;
+    }
+    .label-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; }
     label { font-weight: 750; }
-    #participants { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+    #participants { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
     textarea, input, button { font: inherit; border-radius: .65rem; }
-    textarea, input { display: block; border: 1px solid #807b9b; color: inherit; background: #faf9ff; padding: .65rem .8rem; }
-    textarea { width: 100%; min-height: 11rem; resize: vertical; margin-top: .5rem; }
-    textarea::placeholder { color: var(--muted); }
-    .hint { margin: .5rem 0 1.25rem; color: var(--muted); font-size: .9rem; }
-    .controls { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: .8rem; }
-    input { width: 6rem; margin-top: .4rem; }
-    button { min-height: 3rem; padding: .65rem .8rem; border: 0; background: var(--accent); color: white; font-weight: 750; cursor: pointer; }
-    button:hover { background: #392785; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    [aria-invalid="true"] { border-color: #a31f39; }
-    #error { color: #a31f39; margin: 0; }
+    textarea, input { display: block; border: 1px solid #a072a6; color: inherit; background: var(--night); padding: .65rem .8rem; }
+    textarea { width: 100%; min-height: 10rem; resize: vertical; margin-top: .5rem; }
+    textarea::placeholder, .hint, #status { color: var(--muted); }
+    .hint { margin: .5rem 0 1.2rem; font-size: .9rem; }
+    .controls { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: .75rem; }
+    input { width: 5.5rem; margin-top: .4rem; }
+    button {
+      min-height: 3rem;
+      padding: .65rem .75rem;
+      border: 1px solid #ffe5a4;
+      background: linear-gradient(135deg, #ffe6a1, #ef9c50);
+      color: #361528;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    button:hover { background: var(--gold); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    [aria-invalid="true"] { border-color: #ff9aac; }
+    #error { color: #ffb2bf; margin: 0; }
     #error:not(:empty) { margin-top: .75rem; }
-    section { position: relative; border-left: 2px dashed #735611; background: var(--ticket); }
-    section::before, section::after { content: ""; position: absolute; left: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--background); }
-    section::before { top: -12px; }
-    section::after { bottom: -12px; }
-    h2 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.2; }
-    #status { color: #534116; margin: .75rem 0 0; }
-    ol { margin: 1.25rem 0 0; padding-left: 1.75rem; }
+    h2 { margin: 0; color: var(--gold); font: 800 clamp(1.8rem, 5vw, 3rem)/1.2 "Songti SC", "Noto Serif CJK SC", SimSun, serif; }
+    #status { margin: .75rem 0 0; }
+    ol { margin: 1.1rem 0 0; padding: 0 0 0 2.1rem; }
     ol:empty { display: none; }
-    li { padding: .65rem .25rem .65rem .45rem; border-bottom: 1px solid #73561166; font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
-    li::marker { font-variant-numeric: tabular-nums; }
+    li {
+      margin-top: .45rem;
+      padding: .45rem .65rem;
+      border-bottom: 1px solid #d79ccc60;
+      color: var(--ink);
+      font-size: 1.15rem;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+    li::marker { color: var(--gold); }
     @media (max-width: 43rem) {
       .ticket { grid-template-columns: 1fr; }
-      section { border-left: 0; border-top: 2px dashed #735611; min-height: 11rem; }
-      section::before, section::after { top: -13px; bottom: auto; }
-      section::before { left: -12px; }
-      section::after { left: auto; right: -12px; }
+      form { border-radius: 1.45rem 1.45rem 0 0; }
+      section { min-height: 10rem; border-left: 0; border-top: 1px solid #ac6c9f; border-radius: 0 0 1.45rem 1.45rem; }
     }
   </style>
   <script src="raffle.js" defer></script>
 </head>
 <body>
+  <header class="hero">
+    <h1>名单抽奖</h1>
+    <p>每轮随机抽取，名单只在当前页面处理。</p>
+  </header>
   <main>
-    <header>
-      <h1>名单抽奖</h1>
-      <p>每轮随机抽取，名单只在当前页面处理。</p>
-    </header>
     <div class="ticket">
       <form id="raffle" novalidate>
         <div class="label-row">
