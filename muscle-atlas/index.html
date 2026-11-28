@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="点选人体正面和背面的常见肌肉，探索它们的位置和主要动作。">
+  <meta name="theme-color" content="#12132b">
+  <link rel="icon" href="data:,">
+  <title>肌肉图谱 · MYO Atlas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="muscles.js" defer></script>
+  <script src="atlas.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand" lang="en"><span class="brand-mark" aria-hidden="true"></span> MYO<span>Atlas</span></div>
+    <span class="discipline">人体解剖</span>
+  </header>
+
+  <main>
+    <header class="intro">
+      <h1>肌肉图谱</h1>
+      <p>点选人体上的肌群，看看它位于哪里、如何带动身体。</p>
+    </header>
+
+    <div class="atlas">
+      <section class="stage" aria-label="人体肌肉示意图">
+        <div class="views" role="group" aria-label="切换人体视角">
+          <button type="button" data-view="front" aria-pressed="true">正面</button>
+          <button type="button" data-view="back" aria-pressed="false">背面</button>
+        </div>
+        <div class="figure">
+          <svg id="diagram" viewBox="0 0 280 580" aria-hidden="true">
+            <defs>
+              <linearGradient id="skin" x1="0" x2="1">
+                <stop stop-color="#272b4e"/><stop offset=".5" stop-color="#535978"/><stop offset="1" stop-color="#272b4e"/>
+              </linearGradient>
+              <linearGradient id="muscle-fill" x1="0" x2=".92" y1="0" y2=".75">
+                <stop stop-color="#787da9"/><stop offset=".56" stop-color="#515884"/><stop offset="1" stop-color="#333857"/>
+              </linearGradient>
+              <linearGradient id="active-fill" x1="0" x2="1" y1="0" y2=".85">
+                <stop stop-color="#ffe1bb"/><stop offset=".43" stop-color="#ff9d83"/><stop offset="1" stop-color="#e86476"/>
+              </linearGradient>
+              <pattern id="fibers" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+                <path d="M 0 0 V 4" stroke="#fbf4ff" stroke-opacity=".4" stroke-width=".7"/>
+              </pattern>
+            </defs>
+            <path class="silhouette" d="M140 18 C118 18 107 35 110 58 Q111 75 122 87 L119 103
+              Q108 113 87 116 Q58 120 49 146 Q40 171 38 212 Q28 237 24 266 L17 309
+              Q9 322 7 337 L11 347 Q17 348 24 334 L33 320 Q39 320 35 334 Q38 340 43 333
+              Q48 322 44 308 Q49 279 61 251 Q72 226 74 207 L86 181 Q96 210 94 242
+              L84 273 Q75 307 85 352 L100 414 Q98 443 107 483 L113 528 Q111 543 98 551
+              Q88 559 100 564 L124 564 Q133 562 132 545 L136 520 Q142 485 134 442
+              L133 412 Q142 363 140 317 Q138 363 147 412 L146 442 Q138 485 144 520
+              L148 545 Q147 562 156 564 L180 564 Q192 559 182 551 Q169 543 167 528
+              L173 483 Q182 443 180 414 L195 352 Q205 307 196 273 L186 242
+              Q184 210 194 181 L206 207 Q208 226 219 251 Q231 279 236 308
+              Q232 322 237 333 Q242 340 245 334 Q241 320 247 320 L256 334
+              Q263 348 269 347 L273 337 Q271 322 263 309 L256 266 Q252 237 242 212
+              Q240 171 231 146 Q222 120 193 116 Q172 113 161 103 L158 87
+              Q169 75 170 58 C173 35 162 18 140 18 Z"/>
+            <g id="regions"></g>
+            <g id="guides" class="body-guides" pointer-events="none"></g>
+          </svg>
+          <div class="figure-label" aria-hidden="true"><span></span><b id="figure-name">胸大肌</b></div>
+        </div>
+        <p class="stage-note"><span aria-hidden="true"></span> 浅表肌群示意 · 点击图中肌肉探索</p>
+      </section>
+
+      <section class="details" aria-labelledby="muscle-name" aria-live="polite" aria-atomic="true">
+        <p class="region" id="muscle-region">胸部</p>
+        <h2 id="muscle-name">胸大肌</h2>
+        <p id="muscle-en" class="latin" lang="en">Pectoralis major</p>
+        <dl>
+          <div>
+            <dt>在哪里</dt>
+            <dd id="muscle-location"></dd>
+          </div>
+          <div>
+            <dt>主要动作</dt>
+            <dd id="muscle-action"></dd>
+          </div>
+          <div class="example">
+            <dt>动作例子</dt>
+            <dd id="muscle-example"></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="catalog" aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading">肌群索引</h2>
+        <label class="visually-hidden" for="search">搜索肌群</label>
+        <input id="search" type="search" placeholder="搜名称或部位" autocomplete="off">
+        <p id="search-status" class="visually-hidden" role="status"></p>
+        <ul id="muscles" class="muscles"></ul>
+        <p id="empty" hidden>没有找到相关肌群。试试「胸」「腿」或英文名。</p>
+      </section>
+    </div>
+    <noscript><p>请启用 JavaScript 以切换视角和点选肌群。</p></noscript>
+    <footer><span>图中高亮用于定位常见浅表肌群，范围经过简化。</span><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction">OpenStax 解剖参考 <span aria-hidden="true">↗</span></a></footer>
+  </main>
+</body>
+</html>
