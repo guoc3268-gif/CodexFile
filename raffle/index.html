@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>名单抽奖</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.6 system-ui, sans-serif; color: #182e28; background: #eef5ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 62rem; margin: auto; padding: clamp(1rem, 5vw, 4rem); }
+    h1 { font-size: clamp(2.5rem, 7vw, 4rem); line-height: 1.15; margin: 0 0 .4rem; }
+    h2 { margin: 0; }
+    header { margin-bottom: 2rem; }
+    header p, .hint { color: #425c50; }
+    .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1rem; }
+    form, section { min-width: 0; padding: clamp(1rem, 3vw, 1.75rem); border-radius: 1.25rem; }
+    form { background: white; border: 1px solid #cbded1; }
+    section { background: #143f31; color: #f0fff5; }
+    label { display: block; font-weight: 700; }
+    textarea, input, button { font: inherit; border-radius: .6rem; }
+    textarea, input { display: block; border: 1px solid #859c8d; color: inherit; background: #f7faf8; padding: .55rem .7rem; }
+    textarea { width: 100%; min-height: 10rem; resize: vertical; }
+    input { width: 7rem; }
+    .hint { margin: .4rem 0 1rem; font-size: .9rem; }
+    button { margin-top: 1rem; width: 100%; padding: .65rem; border: 0; background: #146249; color: white; font-weight: 700; cursor: pointer; }
+    button:hover { background: #0b4c37; }
+    :focus-visible { outline: 3px solid #a65000; outline-offset: 3px; }
+    #error { color: #a22424; margin-bottom: 0; }
+    #error:empty { display: none; }
+    ol { display: grid; gap: .65rem; padding-left: 2.2rem; }
+    li { padding: .5rem .7rem; background: #265443; border-radius: .5rem; overflow-wrap: anywhere; }
+    @media (max-width: 42rem) { .grid { grid-template-columns: 1fr; } }
+  </style>
+  <script src="raffle.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>名单抽奖</h1>
+      <p>适合班级活动、社团和聚会。名单仅在当前页面处理。</p>
+    </header>
+    <div class="grid">
+      <form id="raffle" novalidate>
+        <label for="names">参与名单</label>
+        <textarea id="names" aria-describedby="hint" placeholder="小雨&#10;小林&#10;小安"></textarea>
+        <p class="hint" id="hint">每行一个名字或编号。空行和重复条目会自动忽略。</p>
+        <label for="count">中奖人数</label>
+        <input id="count" type="number" min="1" step="1" value="1">
+        <button type="submit">开始抽奖</button>
+        <p id="error" role="alert"></p>
+      </form>
+      <section aria-labelledby="results">
+        <h2 id="results">中奖名单</h2>
+        <p id="status" role="status">等待抽奖</p>
+        <ol id="winners"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
