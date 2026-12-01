@@ -7,6 +7,8 @@
 - [十页 A3 正反面设计稿](sis-drawstring-boot-bag-front-back.pdf)
 - [八队双面印花源文件](sis-drawstring-boot-bag-front-back-artwork.zip)
 
+[队徽原图核对与 Rangers 原徽打包](original-crests/crest-checklist.md) · [下载原徽核对包](original-crests/rangers-original-crest-package.zip)
+
 八队的正面沿用第一版。背面以每队的深色为底，保留队名和赛事季，并用补充图案呼应正面。正反面均按从袋外观看、袋口朝上布图。
 
 | 球队 | 背面元素 |
