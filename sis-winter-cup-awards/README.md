@@ -2,6 +2,8 @@
 
 2026–2027 第二届 SIS 上海国际学校足球邀请赛 · 设计初稿 V0.1
 
+**新版 V0.2** · [查看升级设计与可旋转 3D 页面](v0.2/README.md)
+
 [下载 A3 横版设计交接稿（PDF，7 页）](sis-winter-cup-awards-v0.1.pdf)
 
 ![登阶奖杯与三款奖牌](overview.png)
