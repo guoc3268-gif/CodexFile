@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小球滚动 · 路程与位移</title>
+<style>
+  :root { color-scheme: light; --blue:#175bb6; --orange:#9f4209; --muted:#e8eef8; --muted-foreground:#536780; --border:#9baabd; }
+  body { margin:0; background:#f0f4fa; color:#172843; font:16px/1.6 system-ui,sans-serif; }
+  main { max-width:680px; margin:clamp(0px,5vw,48px) auto; padding:clamp(18px,5vw,40px); background:white; border-radius:16px; }
+  h1 { margin:0; line-height:1.25; font-size:clamp(1.5rem,5vw,2.25rem); }
+  p { margin:.7em 0 1em; }
+  .viz-row { display:flex; align-items:center; flex-wrap:wrap; }
+  .text-muted { color:var(--muted-foreground); }
+  .btn { padding:.55em 1.25em; min-height:44px; border:0; border-radius:8px; background:var(--blue); color:white; font:inherit; cursor:pointer; }
+  .form-label { display:block; }
+  .form-range { accent-color:var(--blue); min-height:44px; }
+  table { width:100%; border-collapse:collapse; margin-top:1em; font-variant-numeric:tabular-nums; }
+  th,td { padding:.4em .2em; text-align:left; border-bottom:1px solid #dce4ef; }
+</style>
+<main>
+<h1>小球滚动时的路程与位移</h1>
+<p>点击「播放」，也可以拖动进度条。R 表示球的半径。</p>
+<div id="rolling-ball-motion">
+  <div class="viz-row" style="gap:1em">
+    <span style="color:var(--viz-series-1,var(--blue))">● 质心</span>
+    <span style="color:var(--viz-series-2,var(--orange))">◆ 球边缘的标记点</span>
+    <span class="text-muted">虚线表示位移</span>
+  </div>
+  <svg viewBox="0 0 438 126" style="display:block;width:100%" role="img" aria-label="小球向右无滑动滚动，质心沿水平直线运动，边缘标记点沿摆线运动">
+    <line x1="5" x2="433" y1="114" y2="114" stroke="var(--border)" stroke-width="2"/>
+    <circle data-ball cy="64" r="50" fill="var(--muted)" fill-opacity=".45" stroke="var(--muted-foreground)" stroke-width="1.4"/>
+    <line data-center-path x1="62" y1="64" y2="64" stroke="var(--viz-series-1,var(--blue))" stroke-width="2.5"/>
+    <polyline data-edge-path fill="none" stroke="var(--viz-series-2,var(--orange))" stroke-width="2.5"/>
+    <line data-chord x1="62" y1="114" stroke="var(--viz-series-2,var(--orange))" stroke-width="2" stroke-dasharray="5 4"/>
+    <line data-radius y1="64" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+    <circle data-center cy="64" r="4.5" fill="var(--viz-series-1,var(--blue))"/>
+    <path data-edge d="M 0 -6 L 6 0 L 0 6 L -6 0 Z" fill="var(--viz-series-2,var(--orange))"/>
+  </svg>
+  <label class="form-label" for="rolling-ball-progress">滚动进度 <span data-progress>0%</span></label>
+  <div class="viz-row" style="gap:.75em">
+    <button class="btn btn-primary" type="button">播放</button>
+    <input class="form-range" id="rolling-ball-progress" type="range" min="0" max="1000" value="0" style="flex:1;min-width:80px">
+  </div>
+  <table class="table table-sm tabular-nums">
+    <thead><tr><th scope="col">标记点</th><th scope="col">路程</th><th scope="col">位移大小</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">质心</th><td data-center-distance>0.00 R</td><td data-center-displacement>0.00 R</td></tr>
+      <tr><th scope="row">球边缘</th><td data-edge-distance>0.00 R</td><td data-edge-displacement>0.00 R</td></tr>
+    </tbody>
+  </table>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('rolling-ball-motion');
+  const find = selector => root.querySelector(selector);
+  const slider = find('input');
+  const button = find('button');
+  const fullTurn = 2 * Math.PI;
+  const edgePosition = angle => [62 + 50 * (angle - Math.sin(angle)), 64 + 50 * Math.cos(angle)];
+  const set = (name, attributes) => {
+    const element = find('[data-' + name + ']');
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  };
+  const show = (name, value) => {
+    find('[data-' + name + ']').textContent = value;
+  };
+  let progress = 0;
+  let frame = null;
+  function draw() {
+    const angle = progress * fullTurn;
+    const centerX = 62 + 50 * angle;
+    const [x, y] = edgePosition(angle);
+    const trace = Array.from({length: 101}, (_, index) => edgePosition(angle * index / 100).join(','));
+    set('ball', {cx:centerX});
+    set('center', {cx:centerX});
+    set('center-path', {x2:centerX});
+    set('edge-path', {points:trace.join(' ')});
+    set('chord', {x2:x,y2:y});
+    set('radius', {x1:centerX,x2:x,y2:y});
+    set('edge', {transform:'translate(' + x + ' ' + y + ')'});
+    slider.value = Math.round(progress * 1000);
+    show('progress', Math.round(progress * 100) + '%');
+    const units = value => value.toFixed(2) + ' R';
+    show('center-distance', units(angle));
+    show('center-displacement', units(angle));
+    show('edge-distance', units(8 * Math.sin(angle / 4) ** 2));
+    show('edge-displacement', units(Math.hypot(x - 62, y - 114) / 50));
+  }
+  function stop() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    button.textContent = progress === 1 ? '重播' : '播放';
+  }
+  slider.addEventListener('input', () => {
+    progress = Number(slider.value) / 1000;
+    stop();
+    draw();
+  });
+  button.addEventListener('click', () => {
+    if (frame !== null) {
+      stop();
+      return;
+    }
+    if (progress === 1) progress = 0;
+    const start = performance.now() - 6000 * progress;
+    button.textContent = '暂停';
+    function tick(now) {
+      progress = Math.min(1, (now - start) / 6000);
+      draw();
+      if (progress < 1) frame = requestAnimationFrame(tick);
+      else stop();
+    }
+    frame = requestAnimationFrame(tick);
+  });
+  draw();
+})();
+</script>
+<p><strong>滚完一整圈，两点的位移相同，路程不同。</strong> 球边缘的标记点回到球上的原来方位，所以两点都向右移动了 2πR。质心沿直线走过 2πR，边缘点沿摆线走过 8R。</p>
+</main>
+</html>
