@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="324" viewBox="0 0 920 324" role="img" aria-labelledby="title desc">
+<title id="title">Two effects of a fall in aggregate demand</title>
+<desc id="desc">On upward-sloping SRAS, equilibrium output and the price level fall. On horizontal Keynesian AS, output falls while the price level stays constant.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#23344a"/></marker></defs>
+<rect width="920" height="324" fill="#fff"/>
+<g font-family="sans-serif" fill="#23344a" font-size="14">
+<text x="24" y="24" font-weight="bold">Figure 1 · Upward-sloping SRAS</text>
+<text x="480" y="24" font-weight="bold">Figure 2 · Horizontal part of Keynesian AS</text>
+<g transform="translate(16 0)">
+<text x="35" y="49">General price level</text>
+<path d="M50 60V268H425" fill="none" stroke="#23344a"/>
+<text x="365" y="301">Real GDP</text>
+<path d="M70 250L410 80" fill="none" stroke="#ad5328" stroke-width="2.5"/>
+<text x="365" y="90" fill="#91401e">SRAS</text>
+<path d="M175 85L410 226 M117 105.2L367 255.2" fill="none" stroke="#1e6091" stroke-width="2.5"/>
+<text x="387" y="246" fill="#1e6091">AD₁</text><text x="344" y="251" dy="20" fill="#1e6091">AD₂</text>
+<path d="M236 105H170" stroke="#23344a" marker-end="url(#arrow)"/>
+<path d="M50 146.36H277.27V268 M50 171.36H227.27V268" fill="none" stroke="#778595" stroke-dasharray="4 4"/>
+<circle cx="277.27" cy="146.36" r="4"/><circle cx="227.27" cy="171.36" r="4"/>
+<text x="285" y="143">E₁</text><text x="201" y="169">E₂</text>
+<text x="20" y="151">PL₁</text><text x="20" y="176">PL₂</text><text x="268" y="287">Y₁</text><text x="218" y="287">Y₂</text>
+</g>
+<g transform="translate(472 0)">
+<text x="35" y="49">General price level</text>
+<path d="M50 60V268H425" fill="none" stroke="#23344a"/>
+<text x="365" y="301">Real GDP</text>
+<path d="M50 190H327Q370 190 391 141Q408 104 408 69" fill="none" stroke="#ad5328" stroke-width="2.5"/>
+<text x="357" y="64" fill="#91401e">Keynesian AS</text>
+<path d="M101 80L371 242 M65 109.4L300 250.4" fill="none" stroke="#1e6091" stroke-width="2.5"/>
+<text x="371" y="247" fill="#1e6091">AD₁</text><text x="300" y="255" fill="#1e6091">AD₂</text>
+<path d="M238 126H141" stroke="#23344a" marker-end="url(#arrow)"/>
+<path d="M284.33 190V268 M199.33 190V268" fill="none" stroke="#778595" stroke-dasharray="4 4"/>
+<circle cx="284.33" cy="190" r="4"/><circle cx="199.33" cy="190" r="4"/>
+<text x="290" y="180">E₁</text><text x="174" y="180">E₂</text>
+<text x="20" y="195">PL₁</text><text x="275" y="287">Y₁</text><text x="190" y="287">Y₂</text>
+</g></g></svg>
