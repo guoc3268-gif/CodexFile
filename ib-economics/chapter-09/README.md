@@ -71,30 +71,37 @@
 
 > Evaluate the view that a decrease in aggregate demand would always be deflationary. [15]
 
-题目原见《9.3（2）& 9.4》第 45 页，示范分析在第 46–54 页；9.6 第 4–8、10 页提供模型假设。核心反例是两个均衡都位于凯恩斯 AS 的水平区段。三种结果可用指数快速区分：100 → 98 → 96 是持续下跌；100 → 104 → 106 是通胀放缓；100 → 100 → 100 是物价持平。
+题目原见《9.3（2）& 9.4》第 45 页，示范分析在第 46–54 页。9.6 第 4–8、10 页提供模型假设。下面按《经济 HW6》的段落思路改写，先定义，再画图和读图，然后写一个支持段、两个限制段和结论。
 
-![AD 左移在向上倾斜 SRAS 与水平凯恩斯 AS 上的两种结果](ad-fall-diagrams.svg)
+### 1. Definitions
 
-**读图。** 图 1 从 E₁ 到 E₂，PL₁ 降至 PL₂，Y₁ 降至 Y₂。图 2 从 E₁ 到 E₂，Y₁ 降至 Y₂，PL 保持 PL₁。两个图是不同经济情境，各自的下标只在本图内有效。
+Aggregate demand (AD) is total planned expenditure on an economy’s output at each general price level. It consists of consumption, investment, government spending and net exports. Deflation is a sustained fall in the general price level.
 
-### English model answer
+### 2. Diagrams and explanation
 
-Aggregate demand (AD) is planned spending on an economy’s output at each general price level. It consists of consumption, investment, government spending and net exports. Deflation is a sustained fall in the general price level. A fall in AD can create downward pressure on prices, but whether the general price level actually falls depends on the state of the economy and what is happening to aggregate supply.
+![左图：沿向上倾斜的 SRAS 移至新的均衡点。右图：沿凯恩斯 AS 水平段移至新的均衡点。](ad-fall-diagrams.svg)
 
-A fall in consumer confidence may lead households to postpone major purchases and increase precautionary saving. Consumption falls, shifting aggregate demand left from AD₁ to AD₂. In Figure 1, with an upward-sloping short-run aggregate supply curve, equilibrium moves from E₁ to E₂. Real GDP falls from Y₁ to Y₂ and the price level falls from PL₁ to PL₂. Weaker sales reduce firms’ ability to maintain prices and encourage them to cut production. If the economy starts at potential output, this creates a recessionary gap. In the monetarist/new classical model, unemployment puts downward pressure on wages. If wages and other input prices adjust, SRAS shifts right until output returns to potential, at a lower price level. The United States during the Great Depression illustrates how a severe, prolonged collapse in demand can accompany deflation. Falling incomes, banking failures and contracting credit weakened spending, while the general price level declined.
+In Figure 1, AD shifts left from AD₁ to AD₂. Equilibrium moves from E₁ to E₂ along the upward-sloping SRAS curve. The price level falls from PL₁ to PL₂ and real GDP falls from Y₁ to Y₂.
 
-However, a fall in AD need not lower the price level in the Keynesian model. In Figure 2, both AD curves intersect the horizontal portion of Keynesian AS. When the economy has substantial spare capacity and wages and prices are downwardly sticky, firms may respond to weaker sales by reducing production and employment. At E₂, real GDP falls from Y₁ to Y₂, while the price level stays at PL₁. A recessionary gap can therefore persist without deflation.
+In Figure 2, AD also shifts left from AD₁ to AD₂. Both E₁ and E₂ are on the horizontal section of Keynesian AS. Real GDP falls from Y₁ to Y₂, while the price level stays at PL₁.
 
-The outcome also depends on initial inflation and other shocks. The United Kingdom experienced a recession around the global financial crisis, yet annual-average CPI inflation declined from 3.6% in 2008 to 2.2% in 2009. This is disinflation: prices were still rising on average. The figures illustrate that weak demand can coexist with positive inflation; they do not isolate the effect of weaker demand. An adverse supply shock, such as a rise in energy costs, could also offset the downward pressure on prices from falling demand.
+### 3. Evaluation
 
-Overall, falling AD is most likely to cause deflation when the contraction is large and persistent, supply is broadly stable, and wages and prices adjust downward. With substantial spare capacity and sticky prices, the main effect may be lower output and higher unemployment. If inflation was initially positive, weaker demand may instead slow price increases. A fall in AD therefore does not always produce deflation.
+**Support — A deep, prolonged fall in AD can cause deflation.** If spending remains weak, firms may cut prices to sell unsold goods. If lower demand for labour also leads to lower wages and other input costs, firms can reduce prices further. In the United States during the Great Depression, bank failures and shrinking credit weakened household and business spending, and average prices fell sharply in the early 1930s. This supports the view when the demand contraction is severe and persistent and prices can adjust downward. [Federal Reserve History](https://www.federalreservehistory.org/essays/great-depression)
 
-### 自己写一遍
+**Limitation 1 — With spare capacity and sticky prices, output and employment may bear most of the adjustment.** When firms already have idle capacity and wages and prices are slow to fall, firms may respond to weaker sales by reducing production and hiring. If both equilibria lie on the horizontal section of Keynesian AS, output falls while the price level stays unchanged. During the global financial crisis, the UK unemployment rate rose from 5.7% in 2008 to 7.6% in 2009. This illustrates that weak demand can have a substantial employment cost. The rise in unemployment alone cannot establish that the UK economy was on a perfectly horizontal AS curve. [ONS unemployment series](https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms)
 
-1. 看到 **always**，先写出一个足够清楚的反例：“both equilibria lie on the horizontal part of Keynesian AS.”
-2. 图 1 写“AD 左移 → 交点左下移 → PL 和 Y 都下降”。图 2 写“AD 左移 → 交点沿水平 AS 向左 → Y 降而 PL 不变”。
-3. 英国案例用三句完成：“发生什么 → 物价数据是多少 → 数据怎样回应题目”。指出数据同时受到其他因素影响。
-4. 结尾把判断写成条件句：需求萎缩多深、持续多久、价格和工资能否下调、初始通胀与同期供给如何。
+**Limitation 2 — If inflation is initially positive, weaker demand may result in disinflation.** Weaker demand can slow the rate at which firms raise prices. If inflation remains above zero, the general price level still rises. In the UK, annual-average CPI inflation fell from 3.6% in 2008 to 2.2% in 2009. Consumer prices were therefore still rising on an annual-average basis during the recession. Other factors may also have influenced inflation, so these figures show that a recession can coexist with positive inflation. [ONS CPI series](https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23)
+
+### 4. Conclusion
+
+A fall in AD can lead to deflation when the decline in spending is large and persistent and prices adjust downward. With substantial spare capacity and sticky prices, the main effects may instead be lower output and higher unemployment. When inflation starts above zero, the fall in demand may simply slow price increases. A decrease in AD therefore does not always cause deflation.
+
+### 怎么写 evaluation
+
+每段写四步：**提出一个判断 → 解释经济机制 → 给一个真实案例或数据 → 说明案例在什么条件下支持你的判断**。本题三个段落各回答一个问题：什么条件下会通缩？需求变化主要反映在物价还是就业上？通胀率下降后是否低于零？
+
+同一个国家和时期可以在两段出现。上面的英国案例先用失业数据分析就业代价，再用 CPI 数据判断究竟是通缩还是通胀放缓。每段要增加新的证据或分析。看见 “always” 就找成立条件与反例；评价政策时可比较目标、副作用、时滞与初始条件；评价指标时可问它量到了什么、漏掉了什么，以及这些遗漏会不会改变结论。
 
 ### 自测
 
