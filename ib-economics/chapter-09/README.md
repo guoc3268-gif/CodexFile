@@ -1,5 +1,7 @@
 # IB Economics 第 9 章｜总需求与总供给
 
+[按因素查曲线，跟着七张图读均衡](factors-and-diagrams.md)
+
 对应 IB 指南 Unit 3.2 *Variations in economic activity—aggregate demand and aggregate supply*。页码按课件中的幻灯片顺序。教材封面识别为 Ellie Tragakes, *Economics for the IB Diploma*, 3rd edition。正文未提供，章节定位以 9.1–9.6 课件和 IB 指南为依据。
 
 ## 先学会看图

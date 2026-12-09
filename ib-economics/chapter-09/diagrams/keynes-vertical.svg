@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 267" role="img" aria-labelledby="keynes-vertical-title" style="color:#23344a">
+<title id="keynes-vertical-title">需求下降 · 凯恩斯 AS 垂直段。物价水平下降，实际 GDP 不变。</title>
+<rect width="320" height="267" fill="white"/>
+<g fill="currentColor" font-family="system-ui, sans-serif" font-size="13">
+<text x="9" y="18" >General price level</text>
+<text x="254" y="257" >Real GDP</text>
+<path d="M43 36V224H311" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<polyline points="223.60,44.00 301.00,84.50" fill="none" stroke="#12618b" stroke-width="2"/>
+<text x="290" y="79.5" >AD₁</text>
+<polyline points="180.60,44.00 301.00,107.00" fill="none" stroke="#12618b" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="290" y="121" >AD₂</text>
+<polyline points="43.00,170.00 130.72,170.00 254.56,94.40 254.56,44.00" fill="none" stroke="#a04720" stroke-width="2"/>
+<text x="249.56" y="37" text-anchor="end">Keynesian AS</text>
+<line x1="43" x2="254.56" y1="60.20" y2="60.20" stroke="#556574" stroke-dasharray="3 3"/>
+<line x1="254.56" x2="254.56" y1="60.20" y2="224" stroke="#556574" stroke-dasharray="3 3"/>
+<text x="37" y="64.2" text-anchor="end">PL₁</text>
+<text x="254.56" y="242" text-anchor="middle">Y₁</text>
+<circle cx="254.56" cy="60.20" r="3.6"/>
+<text x="261.56" y="53.2" >E₁</text>
+<line x1="43" x2="254.56" y1="82.70" y2="82.70" stroke="#556574" stroke-dasharray="3 3"/>
+<line x1="254.56" x2="254.56" y1="82.70" y2="224" stroke="#556574" stroke-dasharray="3 3"/>
+<text x="37" y="86.7" text-anchor="end">PL₂</text>
+<circle cx="254.56" cy="82.70" r="3.6"/>
+<text x="249.56" y="74.7" text-anchor="end">E₂</text>
+</g></svg>

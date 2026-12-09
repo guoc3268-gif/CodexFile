@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 267" role="img" aria-labelledby="lras-right-title" style="color:#23344a">
+<title id="lras-right-title">生产率提高 · LRAS 右移。潜在产出增加。图中 AD 给定，新长期均衡的物价水平下降。</title>
+<rect width="320" height="267" fill="white"/>
+<g fill="currentColor" font-family="system-ui, sans-serif" font-size="13">
+<text x="9" y="18" >General price level</text>
+<text x="254" y="257" >Real GDP</text>
+<path d="M43 36V224H311" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<polyline points="169.42,224.00 169.42,62.00" fill="none" stroke="#6b408d" stroke-width="2"/>
+<text x="164.42" y="54" text-anchor="end">LRAS₁</text>
+<polyline points="208.12,224.00 208.12,62.00" fill="none" stroke="#6b408d" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="214.12" y="54" >LRAS₂</text>
+<polyline points="43.00,50.75 301.00,185.75" fill="none" stroke="#12618b" stroke-width="2"/>
+<text x="290" y="199.75" >AD</text>
+<polyline points="43.00,172.03 301.00,59.53" fill="none" stroke="#a04720" stroke-width="2"/>
+<text x="303" y="54.53" text-anchor="end">SRAS₁</text>
+<polyline points="43.00,209.15 301.00,96.65" fill="none" stroke="#a04720" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="303" y="91.65" text-anchor="end">SRAS₂</text>
+<line x1="43" x2="169.42" y1="116.90" y2="116.90" stroke="#556574" stroke-dasharray="3 3"/>
+<line x1="169.42" x2="169.42" y1="116.90" y2="224" stroke="#556574" stroke-dasharray="3 3"/>
+<text x="37" y="120.9" text-anchor="end">PL₁</text>
+<text x="169.42" y="242" text-anchor="middle">Yₚ₁</text>
+<circle cx="169.42" cy="116.90" r="3.6"/>
+<text x="176.42" y="109.9" >E₁</text>
+<line x1="43" x2="208.12" y1="137.15" y2="137.15" stroke="#556574" stroke-dasharray="3 3"/>
+<line x1="208.12" x2="208.12" y1="137.15" y2="224" stroke="#556574" stroke-dasharray="3 3"/>
+<text x="37" y="141.15" text-anchor="end">PL₂</text>
+<text x="208.12" y="242" text-anchor="middle">Yₚ₂</text>
+<circle cx="208.12" cy="137.15" r="3.6"/>
+<text x="203.12" y="129.15" text-anchor="end">E₂</text>
+</g></svg>

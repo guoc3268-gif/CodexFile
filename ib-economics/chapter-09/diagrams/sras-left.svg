@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 267" role="img" aria-labelledby="sras-left-title" style="color:#23344a">
+<title id="sras-left-title">油价上涨 · SRAS 左移。物价水平上升，实际 GDP 下降。</title>
+<rect width="320" height="267" fill="white"/>
+<g fill="currentColor" font-family="system-ui, sans-serif" font-size="13">
+<text x="9" y="18" >General price level</text>
+<text x="254" y="257" >Real GDP</text>
+<path d="M43 36V224H311" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<polyline points="43.00,50.75 301.00,185.75" fill="none" stroke="#12618b" stroke-width="2"/>
+<text x="290" y="200.75" >AD</text>
+<polyline points="43.00,192.50 301.00,80.00" fill="none" stroke="#a04720" stroke-width="2"/>
+<text x="303" y="75" text-anchor="end">SRAS₁</text>
+<polyline points="43.00,163.25 301.00,50.75" fill="none" stroke="#a04720" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="303" y="45.75" text-anchor="end">SRAS₂</text>
+<line x1="43" x2="190.76" y1="128.07" y2="128.07" stroke="#556574" stroke-dasharray="3 3"/>
+<line x1="190.76" x2="190.76" y1="128.07" y2="224" stroke="#556574" stroke-dasharray="3 3"/>
+<text x="37" y="132.07" text-anchor="end">PL₁</text>
+<text x="190.76" y="242" text-anchor="middle">Y₁</text>
+<circle cx="190.76" cy="128.07" r="3.6"/>
+<text x="197.76" y="121.07" >E₁</text>
+<line x1="43" x2="160.27" y1="112.11" y2="112.11" stroke="#556574" stroke-dasharray="3 3"/>
+<line x1="160.27" x2="160.27" y1="112.11" y2="224" stroke="#556574" stroke-dasharray="3 3"/>
+<text x="37" y="116.11" text-anchor="end">PL₂</text>
+<text x="160.27" y="242" text-anchor="middle">Y₂</text>
+<circle cx="160.27" cy="112.11" r="3.6"/>
+<text x="155.27" y="104.11" text-anchor="end">E₂</text>
+</g></svg>
