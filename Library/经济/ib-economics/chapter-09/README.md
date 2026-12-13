@@ -20,7 +20,7 @@
 |---|---|---|---|
 | 9.1 AD | AD = C + I + G + (X − M)，四项的决定因素，沿曲线移动与移位 | 每个因素写“事件 → 家庭、企业、政府或外国买家如何反应 → 哪一项支出变化 → AD 方向” | 讨论行为反应大小、时滞、不同渠道是否抵消；用实际案例判断主要影响来自哪一项 |
 | 9.2 SRAS 与短期均衡 | 工资与部分投入价格具有黏性，短期 SRAS 上斜；投入成本与间接税可移动 SRAS | 用油价上涨解释单位成本上升 → SRAS 左移 → PL 上升、Y 下降；在图中标出新旧交点 | 区分需求冲击与供给冲击；若二者同时发生，说明哪个均衡结果取决于相对幅度，并用例子说明就业与物价的权衡 |
-| 9.3 新古典 LRAS | LRAS 垂直于潜在产出；自然失业率；正负产出缺口；工资与成本调节 | 画 AD、SRAS、LRAS，用三点标记“原长期 → 新短期 → 新长期”，说明 SRAS 调整方向 | 评价工资、价格灵活的假设和调整所需时间，比较自我调整和干预的现实意义 |
+| 9.3 新古典 LRAS | LRAS 是经过潜在产出 Yₚ 的竖线；自然失业率；正负产出缺口；工资与成本调节 | 画 AD、SRAS、LRAS，用三点标记“原长期 → 新短期 → 新长期”，说明 SRAS 调整方向 | 评价工资、价格灵活的假设和调整所需时间，比较自我调整和干预的现实意义 |
 | 9.4 凯恩斯 AS 与均衡 | 水平段、上斜段、垂直段；闲置资源、瓶颈、容量限制 | 交代初始交点在什么区段，移动 AD 后分别读 PL 与 Y | 用不同区段反驳 “always”；把案例中的闲置资源、初始通胀和同期供给变化连到判断 |
 | 9.5 长期 AS 移动 | 要素数量与质量、技术、效率、制度，以及课件所讲的自然失业率下降 | 例如“培训 → 技能匹配和劳动生产率提高 → 潜在产出增加 → LRAS 右移” | 比较见效时间、财政成本、措施针对性、执行质量；区分基建的短期支出效应和长期产能效应 |
 | 9.6 模型假设与政策含义 | 新古典的自我修复，凯恩斯的工资价格向下黏性、需求不足与缺口持续 | 若题目要求解释，分别写所给模型的假设与机制；两句必须连接起来 | 比较两套假设适用于什么情境；评估需求管理取决于闲置产能、通胀风险、传导时滞以及冲击来源 |
@@ -67,7 +67,7 @@
 
 **A 问 [10]**：界定概念 → 解释机制 → 在适当时画图并读图 → 回答题目所问结果。每个机制写到行为发生变化。例：写“企业借贷成本上升，原先可盈利的项目变得不划算，因此推迟资本支出”，比只写“利率上升导致投资下降”更完整。
 
-**B 问 [15]**：界定题目 → 用理论与图说明观点在何条件成立 → 用反例或其他机制检验适用范围 → 发展真实案例 → 作有条件的判断。IB 的 13–15 档强调充分解释理论、准确使用术语、充分解释相关图形、有效且平衡的评价，以及用展开的真实例子支撑论点。整体评分，段落顺序和数量可随题目变化。[IB Economics Guide，印刷页 63–64](https://github.com/guoc3268-gif/CodexFile/blob/main/Economics%20Guide%202024(1).pdf)
+**B 问 [15]**：界定题目 → 用理论与图说明观点在何条件成立 → 用反例或其他机制检验适用范围 → 发展真实案例 → 作有条件的判断。IB 的 13–15 档强调充分解释理论、准确使用术语、充分解释相关图形、有效且平衡的评价，以及用展开的真实例子支撑论点。整体评分，段落顺序和数量可随题目变化。[IB Economics Guide，印刷页 63–64](../../Economics%20Guide%202024%281%29.pdf)
 
 ## Paper 1(b) 完整练习
 
@@ -75,11 +75,13 @@
 
 题目原见《9.3（2）& 9.4》第 45 页，示范分析在第 46–54 页。9.6 第 4–8、10 页提供模型假设。下面按《经济 HW6》的段落思路改写，先定义，再画图和读图，然后写一个支持段、两个限制段和结论。
 
-### 1. Definitions
+### 1. Definitions ｜ 定义
 
 Aggregate demand (AD) is total planned expenditure on an economy’s output at each general price level. It consists of consumption, investment, government spending and net exports. Deflation is a sustained fall in the general price level.
 
-### 2. Diagrams and explanation
+> 总需求是一定时期内各物价水平下对本国产出的计划总支出，包括消费、投资、政府购买和净出口。通缩是一般物价水平持续下降。
+
+### 2. Diagrams and explanation ｜ 画图与读图
 
 ![左图：沿向上倾斜的 SRAS 移至新的均衡点。右图：沿凯恩斯 AS 水平段移至新的均衡点。](ad-fall-diagrams.svg)
 
@@ -87,17 +89,36 @@ In Figure 1, AD shifts left from AD₁ to AD₂. Equilibrium moves from E₁ to 
 
 In Figure 2, AD also shifts left from AD₁ to AD₂. Both E₁ and E₂ are on the horizontal section of Keynesian AS. Real GDP falls from Y₁ to Y₂, while the price level stays at PL₁.
 
-### 3. Evaluation
+> 图 1 中 AD 左移，均衡沿 SRAS 从 E₁ 移到左下方的 E₂，物价和产出都下降。图 2 中两点同在凯恩斯 AS 水平段，产出从 Y₁ 降至 Y₂，物价仍为 PL₁。
 
-**Support — A deep, prolonged fall in AD can cause deflation.** If spending remains weak, firms may cut prices to sell unsold goods. If lower demand for labour also leads to lower wages and other input costs, firms can reduce prices further. In the United States during the Great Depression, bank failures and shrinking credit weakened household and business spending. According to Federal Reserve History, from autumn 1930 to winter 1933, the US money supply fell by nearly 30%, and average prices fell by roughly the same amount. This supports the view when the demand contraction is severe and persistent and prices can adjust downward. [Federal Reserve History](https://www.federalreservehistory.org/essays/great-depression)
+### 3. Evaluation ｜ 三段评价
 
-**Limitation 1 — With spare capacity and sticky prices, output and employment may bear most of the adjustment.** When firms already have idle capacity and wages and prices are slow to fall, firms may respond to weaker sales by reducing production and hiring. If both equilibria lie on the horizontal section of Keynesian AS, output falls while the price level stays unchanged. During the 2008–09 global financial crisis, weaker sales led UK firms to cut jobs. The UK unemployment rate rose from 5.7% in 2008 to 7.6% in 2009. This illustrates that weak demand can have a substantial employment cost. The rise in unemployment alone cannot establish that the UK economy was on a perfectly horizontal AS curve. [ONS unemployment series](https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms)
+**A large and persistent fall in AD can cause deflation.** When households and firms cut spending, businesses may lower prices to clear unsold stocks. If weak sales persist, further price cuts may follow across the economy. During the US Great Depression, bank failures restricted credit and weakened spending. From autumn 1930 to winter 1933, the money supply fell by nearly 30% and average prices fell by roughly the same proportion. The prolonged fall in prices helps explain why the duration of the demand contraction matters. [Federal Reserve History](https://www.federalreservehistory.org/essays/great-depression)
 
-**Limitation 2 — If inflation is initially positive, weaker demand may result in disinflation.** Weaker demand can slow the rate at which firms raise prices. If inflation remains above zero, the general price level still rises. In the UK, annual-average CPI inflation fell from 3.6% in 2008 to 2.2% in 2009. Consumer prices were therefore still rising on an annual-average basis during the recession. Other factors may also have influenced inflation, so these figures show that a recession can coexist with positive inflation. [ONS CPI series](https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23)
+> **支持观点**　支出长期疲弱时，企业可能多次降价清库存。美国大萧条期间，银行倒闭使信贷收紧。从 1930 年秋至 1933 年冬，货币供应量和平均物价均下降约三成。这里的两个数据分别描述货币和物价。图 1 只能读出一次均衡比较，案例补足了时间维度。
 
-### 4. Conclusion
+**With spare capacity and sticky wages and prices, firms may cut production and employment first.** Wage contracts can keep labour costs high even as sales fall. Firms may then reduce working hours or hiring. In Figure 2, both equilibria lie on the horizontal part of Keynesian AS, so the price level stays at PL₁ as output falls. During the 2008–09 global financial crisis, UK unemployment rose from 5.7% in 2008 to 7.6% in 2009. The figures illustrate the employment cost of a downturn. The horizontal section of the model provides the counterexample to “always”. [ONS unemployment](https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms)
 
-A fall in AD can lead to deflation when the decline in spending is large and persistent and prices adjust downward. With substantial spare capacity and sticky prices, the main effects may instead be lower output and higher unemployment. When inflation starts above zero, the fall in demand may simply slow price increases. A decrease in AD therefore does not always cause deflation.
+> **限制一**　工资合同使企业在销量下降时仍要承担较高的用工成本，企业可能先减少工时或招聘。英国失业率上升了 1.9 个百分点，说明就业受到冲击。图 2 中两个交点同高，才是“物价可以持平”的模型依据。失业率数据本身无法确定物价走势。
+
+**The initial inflation rate also matters.** When prices are already rising, weaker demand may reduce the size of future price increases. During the UK recession associated with the 2008–09 financial crisis, annual-average CPI inflation fell from 3.6% in 2008 to 2.2% in 2009. Prices were still rising on average, so this was disinflation. Other influences on prices may have been present, but the case shows how a recession can coexist with positive inflation. [ONS CPI](https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23)
+
+> **限制二**　如果起初物价就在上涨，需求走弱可能只让涨幅缩小。英国年均 CPI 通胀率下降了 1.4 个百分点，仍为正值。该数据说明衰退与通胀放缓可以同时发生。仅凭这两年数据，无法单独测出 AD 下降的影响。
+
+### 4. Conclusion ｜ 结论
+
+A fall in AD creates downward pressure on prices, but “always” is too strong. The most direct counterexample is Figure 2, where output falls at a constant price level. Deflation becomes more likely if demand stays weak long enough for widespread price cuts to continue. If inflation starts above zero, weaker demand may simply slow price increases.
+
+> AD 下降对物价形成下行压力。图 2 直接说明产出下降时物价可以持平。需求长期低迷、企业持续普遍降价时，更可能出现通缩。若最初存在正通胀，最终也可能只是通胀放缓。
+
+### 观点出处与写作选择 ｜ Sources and writing choices
+
+- **9.4，第 45–54 页**。按此前读取的课件记录，第 45 页列出原题，第 49 页以美国大萧条为例（1929–1933 年物价约下降 25%），第 52 页提到全球金融危机。范文使用美联储的另一时间区间和英国 ONS 数据。写作时把每组数字和本组年份配对。  
+  The slides use the US Great Depression and the global financial crisis. The essay adds a different US time window and UK data. Keep each figure with its own dates.
+- **9.6，第 5–6、10 页**。工资与价格向下黏性和需求不足可以使衰退缺口持续。  
+  Sticky wages and prices, together with insufficient demand, can prolong a recessionary gap.
+- **写作选择**。三段各配事件和数据是本练习采用的结构。IB 评分看案例能否充分支撑论证，结合相关图形作出平衡评价。  
+  This practice essay uses three evidence-based paragraphs. IB rewards well-developed examples, relevant diagrams and balanced evaluation. [IB Guide, pp. 63–64](../../Economics%20Guide%202024%281%29.pdf)
 
 ### 怎么写 evaluation
 
@@ -115,6 +136,6 @@ A fall in AD can lead to deflation when the decline in spending is large and per
 ### 资料
 
 - 课程课件 9.1–9.6，尤其 9.4 第 45–54 页、9.5 第 23–25 页及 9.6 第 4–8、10 页。
-- [IB Economics Guide，Unit 3.2 与 Paper 1 分档](https://github.com/guoc3268-gif/CodexFile/blob/main/Economics%20Guide%202024(1).pdf)
+- [IB Economics Guide，Unit 3.2 与 Paper 1 分档](../../Economics%20Guide%202024%281%29.pdf)
 - [英国国家统计局 ONS，CPI 年通胀率 D7G7](https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23)
 - [Federal Reserve History，The Great Depression](https://www.federalreservehistory.org/essays/great-depression)

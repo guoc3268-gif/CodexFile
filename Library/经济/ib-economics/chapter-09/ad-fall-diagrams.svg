@@ -11,9 +11,9 @@
 <path d="M50 60V268H425" fill="none" stroke="#23344a"/>
 <text x="365" y="301">Real GDP</text>
 <path d="M70 250L410 80" fill="none" stroke="#ad5328" stroke-width="2.5"/>
-<text x="365" y="90" fill="#91401e">SRAS</text>
+<text x="342" y="87" fill="#91401e">SRAS</text>
 <path d="M175 85L410 226 M117 105.2L367 255.2" fill="none" stroke="#1e6091" stroke-width="2.5"/>
-<text x="387" y="246" fill="#1e6091">AD₁</text><text x="344" y="251" dy="20" fill="#1e6091">AD₂</text>
+<text x="387" y="246" fill="#1e6091">AD₁</text><text x="372" y="259" fill="#1e6091">AD₂</text>
 <path d="M236 105H170" stroke="#23344a" marker-end="url(#arrow)"/>
 <path d="M50 146.36H277.27V268 M50 171.36H227.27V268" fill="none" stroke="#778595" stroke-dasharray="4 4"/>
 <circle cx="277.27" cy="146.36" r="4"/><circle cx="227.27" cy="171.36" r="4"/>
@@ -25,7 +25,7 @@
 <path d="M50 60V268H425" fill="none" stroke="#23344a"/>
 <text x="365" y="301">Real GDP</text>
 <path d="M50 190H327Q370 190 391 141Q408 104 408 69" fill="none" stroke="#ad5328" stroke-width="2.5"/>
-<text x="357" y="64" fill="#91401e">Keynesian AS</text>
+<text x="328" y="64" fill="#91401e">Keynesian AS</text>
 <path d="M101 80L371 242 M65 109.4L300 250.4" fill="none" stroke="#1e6091" stroke-width="2.5"/>
 <text x="371" y="247" fill="#1e6091">AD₁</text><text x="300" y="255" fill="#1e6091">AD₂</text>
 <path d="M238 126H141" stroke="#23344a" marker-end="url(#arrow)"/>
