@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三角换元 · 为什么设 x = √5 tan θ？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142d49;font:16px/1.7 "Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+main{max-width:1020px;margin:auto;padding:28px 5% 44px}
+header{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+a{color:#2151bd;text-underline-offset:4px}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.35;margin:.8em 0 .4em}
+h2{font-size:20px;line-height:1.45;margin:0 0 .45em}
+p{margin:.45em 0 .85em}
+section{display:grid;grid-template-columns:1.12fr 1fr;gap:5%;align-items:center;margin:24px 0}
+figure{margin:0;background:#f2f7fc;border-radius:18px;padding:12px 16px 18px}
+canvas{display:block;width:100%;aspect-ratio:390/314}
+label{display:flex;align-items:center;justify-content:space-between;font-weight:bold}
+input{width:100%;margin:0;height:36px;accent-color:#2151bd;cursor:pointer}
+button{background:white;border:1px solid #adbed6;color:#142d49;font:inherit;font-size:14px;border-radius:8px;padding:9px 12px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#2151bd;color:white;border-color:#2151bd}
+:focus-visible{outline:3px solid #aa3867;outline-offset:3px}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+.formula{font:clamp(19px,2.4vw,24px)/1.6 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+.green{color:#006f66}.blue{color:#2151bd}.pink{color:#a62c63}
+small,header{color:#49627a}
+aside{padding:20px 0;border-top:1px solid #cad9e7}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{text-align:left;padding:8px 4px;border-bottom:1px solid #dbe6f1}
+td:last-child,th:last-child{text-align:right}
+details{border-left:4px solid #006f66;padding:12px 16px;background:#f2f9f8}
+summary{cursor:pointer;font-weight:bold}
+@media(max-width:760px){main{padding:16px}section{display:block;margin:16px 0}figure{margin-bottom:20px}canvas{max-width:400px;margin:auto}button{padding:9px}table{font-size:14px}h1{font-size:24px}}
+</style>
+<main>
+<header><span>5.5 三角换元 · 练习 2</span><a href="https://github.com/guoc3268-gif/CodexFile/blob/main/Library/%E6%95%B0%E5%AD%A6/math/5.5-trigonometric-substitution.md">查看 16 题详解</a></header>
+<h1>为什么设 x = √5 tan θ？</h1>
+<p>先看 ∫ √(x² + 5) dx。把底边固定为 √5，竖边取 x，根号就代表斜边。试着拖动滑块，看同一个角怎样同时决定这两条边。</p>
+<section>
+<figure>
+<canvas width="1170" height="942" role="img" aria-label="底边固定为根号五，角度增大时，竖边和斜边同时变长。"></canvas>
+<label for="angle">改变角度 θ <output id="rad"></output></label>
+<input id="angle" type="range" min="0" max="1.0471975511965976" step="any" value="0.7297276562269663">
+<nav><button id="exact">取 x = 2</button><button id="quarter">θ = π/4</button><button id="third">θ = π/3</button></nav>
+</figure>
+<div>
+<h2>同一个三角形，两种读法</h2>
+<p>先用边长。勾股定理给出斜边的平方等于 x² + (√5)²，所以斜边长是 √(x² + 5)。</p>
+<p>再用角度。正切是对边除以邻边，正割 sec 是斜边除以邻边。两式同乘 √5，就得到下方两条等式。</p>
+<div class="formula blue">x = √5 tan θ ≈ <span id="height"></span></div>
+<div class="formula green">√(x² + 5) = √5 sec θ ≈ <span id="length"></span></div>
+<p id="note"></p>
+<small>图中选取 0 到 π/3 弧度。完整的换元范围为 −π/2 &lt; θ &lt; π/2。负的 x 表示竖直向下的有向距离，边长取 |x|。</small>
+</div>
+</section>
+<aside>
+<h2>角度都增加 0.01 弧度，x 增加得一样多吗？</h2>
+<p>分别点 π/4 和 π/3，比较最后两列。实际增量用新旧两个 x 相减得到。导数给出起点的变化率，乘上角度增量就能估算边长增量。</p>
+<table>
+<thead><tr><th>起始 θ</th><th>dx/dθ</th><th>估算 Δx</th><th>实际 Δx</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p>让角度增量越来越小，Δx 与 Δθ 的比值就趋近于当时的变化率。对 x = √5 tan θ 求导，得到 dx/dθ = √5 sec² θ。</p>
+<div class="formula pink">dx = √5 sec² θ dθ</div>
+</aside>
+<aside>
+<h2>把两处一起放回积分</h2>
+<div class="formula">∫ <span class="green">√(x² + 5)</span> <span class="pink">dx</span><br>
+= ∫ <span class="green">(√5 sec θ)</span> <span class="pink">(√5 sec² θ) dθ</span><br>
+= 5 ∫ sec³ θ dθ</div>
+<p>绿色部分是斜边，红色部分把积分宽度换成角度来表示。两个 √5 相乘得到 5，三个 sec θ 相乘得到 sec³ θ。</p>
+<details><summary>试试看，如果根号换成 √(x² + 9)，底边取多少？</summary>
+<p>底边取 3，因为 9 = 3²。用 tan θ = x/3 得 x = 3 tan θ，斜边是 3 sec θ，微分是 3 sec² θ dθ。相乘可得 9 ∫ sec³ θ dθ。</p></details>
+</aside>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const angle = get('angle');
+const canvas = document.querySelector('canvas');
+const pen = canvas.getContext('2d');
+pen.scale(3,3);
+const base = Math.sqrt(5);
+const start = Math.atan(2/base);
+const presets = {exact:start,quarter:Math.PI/4,third:Math.PI/3};
+const fixed = v => v.toFixed(4);
+function line(points, color, width) {
+  pen.beginPath();
+  for(const [x,y] of points) pen.lineTo(x,y);
+  pen.strokeStyle = color;
+  pen.lineWidth = width;
+  pen.stroke();
+}
+function draw(t,x,h) {
+  pen.fillStyle='#f2f7fc';
+  pen.fillRect(0,0,390,314);
+  for(let i=0;i<390;i+=20) line([[i,0],[i,284]],'#deebf5',0.8);
+  for(let j=4;j<285;j+=20) line([[0,j],[390,j]],'#deebf5',0.8);
+  const top = 263 - 134*Math.tan(t);
+  pen.fillStyle='#dceaf9';
+  pen.beginPath();
+  pen.moveTo(91,263);
+  pen.lineTo(225,263);
+  pen.lineTo(225,top);
+  pen.fill();
+  line([[91,263],[225,top]],'#006f66',4);
+  line([[91,263],[225,263]],'#142d49',3);
+  line([[225,263],[225,top]],'#2151bd',4);
+  if(top<249) line([[211,263],[211,249],[225,249]],'#142d49',1.5);
+  pen.beginPath();
+  pen.arc(91,263,37,-t,0);
+  pen.lineWidth=2;
+  pen.strokeStyle='#a62c63';
+  pen.stroke();
+  pen.font='bold 18px Georgia, serif';
+  pen.textAlign='center';
+  pen.fillStyle='#142d49';
+  pen.fillText('√5',158,290);
+  pen.fillStyle='#2151bd';
+  pen.fillText('x ≈ '+fixed(x),305,(263+top)/2+6);
+  pen.fillStyle='#006f66';
+  pen.save();
+  pen.translate(158,(263+top)/2);
+  pen.rotate(-t);
+  pen.fillText('√(x² + 5) ≈ '+fixed(h),0,-14);
+  pen.restore();
+  if(t>0.38){
+    pen.fillStyle='#a62c63';
+    pen.fillText('θ',91+68*Math.cos(t/2),269-68*Math.sin(t/2));
+  }
+}
+function row(t,label) {
+  const rate = base/Math.cos(t)**2;
+  const delta = base*(Math.tan(t+0.01)-Math.tan(t));
+  const tr = document.createElement('tr');
+  for(const value of [label,fixed(rate),fixed(rate*0.01),fixed(delta)]) {
+    const cell = document.createElement('td');
+    cell.textContent=value;
+    tr.append(cell);
+  }
+  return tr;
+}
+function update() {
+  const t=angle.valueAsNumber;
+  const x=base*Math.tan(t);
+  get('rad').textContent=fixed(t)+' rad';
+  get('height').textContent=fixed(x);
+  get('length').textContent=fixed(Math.hypot(x,base));
+  get('note').textContent=Math.abs(x-2)<1e-8 ? '这时 x = 2，斜边恰好是 √(4 + 5) = 3。选定 x，角度也就确定了。' : '反过来，知道 x 也能找回角度。θ = arctan(x/√5)。';
+  for(const [id,value] of Object.entries(presets)) get(id).setAttribute('aria-pressed',Math.abs(t-value)<1e-8);
+  get('rows').replaceChildren(row(t,'当前角'),row(Math.PI/4,'π/4'),row(Math.PI/3,'π/3'));
+  draw(t,x,Math.hypot(x,base));
+}
+for(const [id,value] of Object.entries(presets)) get(id).onclick=()=>{angle.value=value;update()};
+angle.oninput=update;
+angle.onkeydown=event=>{
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){
+    event.preventDefault();
+    angle.value=angle.valueAsNumber+(['ArrowRight','ArrowUp'].includes(event.key)?0.01:-0.01);
+    update();
+  }
+};
+update();
+</script>
+</html>

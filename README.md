@@ -36,7 +36,7 @@
 - [物理/ib-physics-a4-rolling](Library/%E7%89%A9%E7%90%86/ib-physics-a4-rolling)
 - [物理/ib-physics-a4-wheel-turntable](Library/%E7%89%A9%E7%90%86/ib-physics-a4-wheel-turntable)
 - [足球赛事/match-forms-pdf-2026-12-05](Library/%E8%B6%B3%E7%90%83%E8%B5%9B%E4%BA%8B/match-forms-pdf-2026-12-05)
-- [数学/math](Library/%E6%95%B0%E5%AD%A6/math)
+- [数学 · 5.5 三角换元积分逐题讲义](Library/%E6%95%B0%E5%AD%A6/math/5.5-trigonometric-substitution.md) · [下载练习 2 互动图解](Library/%E6%95%B0%E5%AD%A6/math/5.5-triangle.html?raw=true)
 - [解剖/muscle-atlas.zip](Library/%E8%A7%A3%E5%89%96/muscle-atlas.zip)
 - [解剖/muscle-atlas](Library/%E8%A7%A3%E5%89%96/muscle-atlas)
 - [校园活动/raffle](Library/%E6%A0%A1%E5%9B%AD%E6%B4%BB%E5%8A%A8/raffle)
