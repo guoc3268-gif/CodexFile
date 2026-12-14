@@ -25,6 +25,7 @@
 - [英语演讲/12.9 英语演讲组3.m4a](Library/%E8%8B%B1%E8%AF%AD%E6%BC%94%E8%AE%B2/12.9%20%E8%8B%B1%E8%AF%AD%E6%BC%94%E8%AE%B2%E7%BB%843.m4a)
 - [英语演讲/12.9英语演讲组2.m4a](Library/%E8%8B%B1%E8%AF%AD%E6%BC%94%E8%AE%B2/12.9%E8%8B%B1%E8%AF%AD%E6%BC%94%E8%AE%B2%E7%BB%842.m4a)
 - [经济/Economics Guide 2024(1).pdf](Library/%E7%BB%8F%E6%B5%8E/Economics%20Guide%202024%281%29.pdf)
+- [足球赛事/超级宇宙波 · 法国 10 号（MP4）](Library/%E8%B6%B3%E7%90%83%E8%B5%9B%E4%BA%8B/Cosmic-Strike-10.mp4?raw=true)
 - [足球赛事/SIS-Winter-Cup-Final-Four-Pitch.png](Library/%E8%B6%B3%E7%90%83%E8%B5%9B%E4%BA%8B/SIS-Winter-Cup-Final-Four-Pitch.png)
 - [足球赛事/SIS-Winter-Cup-Final-Four.png](Library/%E8%B6%B3%E7%90%83%E8%B5%9B%E4%BA%8B/SIS-Winter-Cup-Final-Four.png)
 - [模板/Word示例.docx](Library/%E6%A8%A1%E6%9D%BF/Word%E7%A4%BA%E4%BE%8B.docx)
