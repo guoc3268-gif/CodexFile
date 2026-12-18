@@ -25,17 +25,34 @@ function setup(){
   g.globalAlpha=d==512?.42:.23;g.drawImage(m,0,0,512,512)
  }
  grain=new T.CanvasTexture(c);grain.wrapS=grain.wrapT=T.RepeatWrapping;grain.colorSpace=T.NoColorSpace
- lights={noiseTex:{value:grain},time:{value:0},light:{value:1},flash:{value:0},torch:{value:V()},tone:{value:V()},flicker:{value:1}}
+ newMaterial()
+ resize()
+}
+const art={}
+for(const [name,url] of Object.entries(artwork)){
+ let tex=new T.TextureLoader().load(url)
+ tex.wrapS=tex.wrapT=T.MirroredRepeatWrapping;tex.anisotropy=4;art[name]=tex
+}
+let reflected,mirror
+function newMaterial(){
+ mirror=new T.PerspectiveCamera();mirror.rotation.order='YXZ'
+ reflected=new T.WebGLRenderTarget(512,320,{depthBuffer:true})
+ lights={hallSide:{value:1},noiseTex:{value:grain},time:{value:0},light:{value:1},flash:{value:0},torch:{value:V()},tone:{value:V()},flicker:{value:1},
+  wallMap:{value:art.wall},tiles:{value:art.tile},reflection:{value:null},contact:{value:null},screen:{value:new T.Vector2()},eye:{value:V()}}
  shared=new T.ShaderMaterial({uniforms:lights,side:T.DoubleSide,
  vertexShader:`attribute vec3 tint;
  varying vec3 p,n,rgb;
  void main(){rgb=tint;p=(modelMatrix*vec4(position,1.)).xyz;n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
- fragmentShader:`uniform sampler2D noiseTex;
- uniform float time,light,flash,flicker;
- uniform vec3 torch,tone;
+ fragmentShader:`uniform sampler2D noiseTex,wallMap,tiles,reflection,contact;
+ uniform float time,light,flash,flicker,hallSide;
+ uniform vec2 screen;
+ uniform vec3 torch,tone,eye;
  varying vec3 p,n,rgb;
  void main(){
- vec3 ray=p-cameraPosition;float dist=length(ray);vec3 rd=ray/dist;
+ bool ground=rgb.x< -1.5;
+ bool wall=rgb.x<0.&&!ground;
+ if(ground&&cameraPosition.y<0.)discard;
+ vec3 ray=p-eye;float dist=length(ray);vec3 rd=ray/dist;
  vec2 uv=abs(n.y)>.7?p.xz:vec2(abs(n.x)>.7?p.z:p.x,p.y);
  float grit=texture2D(noiseTex,uv*.31).r;
  float mottled=texture2D(noiseTex,uv*vec2(.68,.14)).r;
@@ -44,33 +61,63 @@ function setup(){
  vec3 lamp=vec3(sign(p.x)*5.*(1.-hall),3.08,floor(p.z/6.)*6.+3.);
  vec3 dl=lamp-p;
  float d=length(dl);
- float blink=1.-flicker*.43*step(.957,sin(time*4.+lamp.z)*sin(time*21.));
+ float blink=1.-flicker*.56*step(.957,sin(time*4.+lamp.z)*sin(time*21.));
  float spot=pow(max(dot(rd,torch),0.),19.);
- float cone=(spot*.88+.22*pow(spot,0.18)+.08*exp(-abs(spot-.24)*50.))*max(.22,dot(-rd,n))/(.65+.041*dist*dist);
- vec3 lit=tone*(.13+blink*(.24+max(0.,dot(n,normalize(dl))))*4.4/(1.+d*d)*(.61+.39*hall));
- lit+=vec3(1.,.16,.09)*3./(1.+pow(abs(p.z+13.),2.)+p.x*p.x);
- lit+=vec3(1.,.97,.82)*(cone+flash*1.4);
- vec3 col=rgb*lit*(.46+grit*.67+stains*.32);
- if(p.y<.012 && n.y>.8){
- vec2 tile=abs(fract(uv*1.5)-.5);
- col*=1.-.55*smoothstep(.475,.496,max(tile.x,tile.y));
- float reflected=max(0.,dot(reflect(rd,n),normalize(dl)));
- col+=tone*pow(reflected,24.)*grit*grit*1.7*blink;
+ float cone=(spot*.72+.23*pow(spot,0.18)+.07*exp(-abs(spot-.24)*50.))*max(.18,dot(-rd,n))/(.73+.05*dist*dist);
+ vec3 lit=tone*(.085+blink*(.25+max(0.,dot(n,normalize(dl))))*4.15/(1.+d*d)*(.52+.48*hall));
+ float nearest=clamp(floor((7.33-p.z)/6.+.5),0.,2.);
+ vec3 emergency=vec3((mod(nearest+hallSide,2.)*2.-1.)*1.75,2.22,7.33-6.*nearest);
+ float range=length(emergency-p);
+ lit+=vec3(1.,.049,.022)*2.3*exp(-1.8*range)*(.88+.12*sin(time*3.));
+ lit+=vec3(.99,.07,.035)*4./(1.+pow(abs(p.z+13.),2.)+p.x*p.x);
+ lit+=vec3(1.,.99,.9)*(cone+flash*1.4);
+ vec3 base=rgb;
+ if(wall){
+  base=texture2D(wallMap,vec2(uv.x*.168+.35,p.y/3.2)).rgb;
+  base*=.47+.58*smoothstep(.0,.33,3.22-p.y);
+  base*=1.-.29*exp(-abs(p.y-.83)*15.);
+ }else if(ground){
+  base=texture2D(tiles,p.xz*.31).rgb;
+ }else{
+  vec3 grime=texture2D(wallMap,uv*vec2(.76,.93)+.13).rgb;
+  base*=.56+.65*grime;
  }
- if(p.y>3.16 && n.y<-.8){vec2 tile=fract(uv*vec2(1.,.5));if(min(tile.x,tile.y)<.012) col*=.38;}
- col*=.62+.38*smoothstep(.0,.35,p.y+abs(n.y));
+ vec3 col=base*lit*(.55+grit*.52+stains*.29);
+ if(ground){
+  float occlusion=texture2D(contact,p.xz/vec2(17.,28.)+.5).r;
+  float wet=smoothstep(.32,.62,mottled*.7+.3*grit);
+  vec2 suv=gl_FragCoord.xy/screen;
+  vec2 delta=vec2((grit-.5)*.012,(mottled-.5)*.072+(grit-.52)*.028);
+  vec3 mir=texture2D(reflection,vec2(suv.x,1.-suv.y)+delta).rgb;
+  float fresnel=pow(1.-abs(rd.y),2.);
+  float f=(.12+.74*fresnel)*wet;
+  col=mix(col,mir,f);
+  col*=occlusion;
+  col+=tone*pow(max(0.,dot(reflect(rd,n),normalize(dl))),39.)*grit*.42*blink*occlusion;
+ }
+ if(p.y>3.16 && n.y<-.8){vec2 tile=fract(uv*vec2(1.,.5));if(min(tile.x,tile.y)<.014) col*=.19;}
+ col*=.47+.53*smoothstep(.0,.42,p.y+abs(n.y));
  if(max(rgb.x,max(rgb.y,rgb.z))>1.05)col=rgb;
- float fog=1.-exp(-dist*dist*.0038);
- col=mix(col,vec3(.031,.081,.087)+tone*.13*max(0.,dot(rd,torch)),fog);
+ float fog=1.-exp(-dist*dist*.0033);
+ col=mix(col,vec3(.013,.042,.049)+tone*.156*max(0.,dot(rd,torch)),fog);
  gl_FragColor=vec4(col*light,1.);
  }`})
- resize()
+}
+function contactMap(){
+ let c=document.createElement('canvas');c.width=544;c.height=896
+ let g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,544,896)
+ g.fillStyle='#262626';g.shadowColor='#000';g.shadowBlur=19
+ for(let [x,u,z,v] of blocks)g.fillRect(272+x*32,448+z*32,(u-x)*32,(v-z)*32)
+ g.shadowBlur=6;g.fillStyle='#151515'
+ for(let [x,u,z,v] of blocks)g.fillRect(272+x*32,448+z*32,(u-x)*32,(v-z)*32)
+ lights.contact.value?.dispose()
+ let t=new T.CanvasTexture(c);t.flipY=false;lights.contact.value=t
 }
 function resize(){
  if(!renderer)return
  let w=innerWidth,h=innerHeight
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.65,Math.sqrt(1900000/(w*h))))
- renderer.setSize(w,h);camera.aspect=w/h;camera.fov=w<h?84:70;camera.updateProjectionMatrix()
+ renderer.setSize(w,h);renderer.getDrawingBufferSize(lights.screen.value);reflected.setSize(Math.ceil(w*.43),Math.ceil(h*.43));camera.aspect=w/h;camera.fov=w<h?84:70;camera.updateProjectionMatrix()
 }
 addEventListener('resize',resize)
 const boxShape=new T.BoxGeometry().toNonIndexed(),ballShape=new T.SphereGeometry(1,12,10).toNonIndexed(),rodShape=new T.CylinderGeometry(1,1,1,8).toNonIndexed()
@@ -94,7 +141,9 @@ function batch(parent){
 function sign(txt,x,y,z,w,h,angle=0,bg='#112526',fg='#d8e4db'){
  let c=document.createElement('canvas');c.width=512;c.height=128
  let g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,512,128);g.strokeStyle=fg;g.lineWidth=3;g.strokeRect(7,7,498,114)
- g.textBaseline='middle';g.textAlign='center';g.fillStyle=fg;g.font='bold 72px sans-serif';g.fillText(txt,256,68,475)
+ g.textBaseline='middle';g.textAlign='center';g.fillStyle=fg;g.font='bold 72px sans-serif';if(/^\d{3}$/.test(txt)){g.translate(256,68);g.scale(1.85,1.22);g.fillText(txt,0,0);g.resetTransform()}else g.fillText(txt,256,68,475)
+ g.globalAlpha=.21;g.fillStyle='#141817'
+ for(let j=0;j<480;j++)g.fillRect(rand()*512,rand()*128,rand()*3,rand()*6)
  let tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
  let obj=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex}))
  obj.position.set(x,y,z);obj.rotation.y=angle;world.add(obj);return obj
@@ -111,13 +160,13 @@ function build(f){
  world=new T.Group();scene.add(world);blocks=[];objects=[]
  let {box:B,ball:S,rod:R,finish}=batch(world)
  const trim=[0x336363,0x485578,0x4b6756,0x673b3e][f-1]
- lights.tone.value.set(...[[.49,.88,.86],[.57,.72,1.],[.55,.94,.69],[.91,.59,.55]][f-1])
+ lights.hallSide.value=f;lights.tone.value.set(...[[.49,.88,.86],[.57,.72,1.],[.55,.94,.69],[.91,.59,.55]][f-1])
  function solid(x,z,w,d){blocks.push([x-w/2,x+w/2,z-d/2,z+d/2])}
  function wall(x,z,w,d){
-  solid(x,z,w,d);B(x,1.6,z,w,3.2,d,0xaaa998);B(x,.63,z,w+.018,1.26,d+.018,trim)
-  B(x,1.27,z,w+.04,.05,d+.04,dark);B(x,.12,z,w+.05,.24,d+.05,dark);B(x,.88,z,w+.09,.095,d+.09,steel)
+  solid(x,z,w,d);B(x,1.6,z,w,3.2,d,[-1,0,0]);
+  B(x,.12,z,w+.05,.24,d+.05,dark);B(x,.88,z,w+.09,.095,d+.09,steel)
  }
- B(0,-.05,0,17,.1,28,0x738483);B(0,3.22,0,17,.04,28,0x7d8884)
+ B(0,-.05,0,17,.1,28,[-2,0,0]);B(0,3.22,0,17,.04,28,0x7d8884)
  for(let s of [-1,1]){
   wall(0,s*14,17,.2);wall(8.2*s,0,.2,28)
   for(let z of [-12,-6,0,6,12])wall(5.2*s,z,6,.17)
@@ -137,7 +186,7 @@ function build(f){
  for(let i=0;i<8;i++){
   let s=side(i),z=roomZ(i),x=s*2.2
   for(let j of [-1,1]){wall(x,z+j*1.92,.18,2.16);B(x,1.22,z+j*.85,.26,2.44,.105,steel)}
-  B(x,2.81,z,.2,.78,1.78,cloth);B(x,2.42,z,.25,.09,1.84,steel)
+  B(x,2.81,z,.2,.78,1.78,[-1,0,0]);B(x,2.42,z,.25,.09,1.84,steel)
   sign(roomName(f,i),s*2.08,2.72,z,1.61,.405,-s*PI/2)
   // Recessed doors, grilles and latch
   B(s*3.01,1.17,z-.79,1.57,2.34,.08,trim);solid(s*3.01,z-.79,1.57,.09)
@@ -171,24 +220,76 @@ function build(f){
   if(i%2)continue
   B(0,3.1,z,1.59,.12,.5,steel)
   for(let j of [-1,1])B(0,3,z+j*.12,1.41,.08,.075,cyan)
-  glow(0,2.91,z,0x9affeb,3.8,.38)
+  glow(0,2.91,z,0x9affeb,4.35,.55)
   let k=i/2
   if(k>0){
-   let t=(k%2?1:-1);B(t*1.2,.41,z+3,1.5,.055,.55,dark);B(t*1.45,.77,z+3,1,.61,.09,trim)
-   for(let u of [-1,1])B(t*1.21+u*.54,.19,z+3,.048,.4,.52,steel)
-   solid(t*1.2,z+3,1.5,.56)
+   let t
    for(let n=0;n<2;n++){
     t=n?1:-1;let j=t*1.97;B(j,1.76,z+3,.25,.46,.54,steel)
     for(let flip of [-1,1])sign(f+'0'+(i+n+1),j-t*.22,1.84,z+3+.29*flip,.76,.29,flip>0?0:PI,'#aac4b6','#112324')
    }
   }
  }
- for(let i=0;i<118;i++)B((rand()-.5)*4,.008,rand()*26-13,.21,.006,.29,rand()>.6?cloth:steel,rand()*PI)
- for(let i=0;i<18;i++){
-  let z=rand()*26-13,x=(rand()-.5)*3.6
-  S(x,.002,z,.12+rand()*.46,.003,.11+rand()*.97,0x283433)
+ // Angled transport chair with spoke wheels, push grips and footrests.
+ function chair(x,z,a){
+  const pt=(w,y,d)=>[x+Math.cos(a)*w+Math.sin(a)*d,y,z+Math.cos(a)*d-Math.sin(a)*w]
+  const bar=(u,v,r=.016,c=steel)=>R(pt(...u),pt(...v),r,c)
+  const slab=(u,w,h,d,c)=>B(...pt(...u),w,h,d,c,a)
+  solid(x,z,1.09,1.18)
+  slab([0,.48,0],.54,.073,.5,0x243031);slab([0,.73,-.245],.53,.47,.044,dark)
+  for(let v of [-1,1]){
+   let w=.265*v
+   bar([w,.22,-.18],[w,1,-.27]);bar([w,1,-.27],[w,1,-.44],.027,ink)
+   bar([w,.18,.19],[w,.69,.19]);bar([w,.69,.19],[w,.69,-.25])
+   slab([w,.72,0],.07,.065,.45,dark)
+   bar([w,.42,.2],[w,.138,.45]);slab([w*.6,.128,.5],.18,.025,.18,dark)
+   bar([w,.16,.2],[-w,.43,-.2]);bar([w,.15,.2],[w,.25,-.2])
+   S(...pt(w,.09,.21),.07,.09,.07,ink)
+   for(let i=0;i<24;i++){
+    const rim=(j,r,o=0)=>[w*1.24+o,.336+Math.sin(PI*j/12)*r,-.14+Math.cos(PI*j/12)*r]
+    bar(rim(i,.31),rim(i+1,.31),.025,ink)
+    bar(rim(i,.275,v*.04),rim(i+1,.275,v*.04),.009,0xa3aaa8)
+    bar(rim(i,0),rim(i,.304),.0036,steel)
+   }
+   bar([w,.336,-.14],[w*1.35,.336,-.14],.04,steel)
+  }
  }
- for(let i=0;i<8;i++){let x=rand()*2.4-1.2,z=rand()*23-11,y=3
+ for(let k=0;k<3;k++){
+  const t=(k+f)%2?1:-1,z=6-6*k
+  if(k!==1)chair(1.31*t,z+.27,.74*t)
+  else cabinet(1.51*t,z,1.02)
+  const x=-1.42*t
+  solid(x,z,1.04,2.08)
+  B(x,.61,z,.92,.1,2.04,steel);B(x,.73,z,.88,.16,1.96,cloth)
+  S(x,.848,z-.71,.405,.101,.26,white)
+  for(let v of [-1,1]){
+   let w=x+v*.434
+   for(let j of [-1,1]){
+    let d=z+j*.99
+    R([w,.142,d],[w,1.02,d],.026,steel)
+    S(w,.101,d,.048,.103,.103,ink)
+    R([x-.435,1.046,d],[x+.435,1.046,d],.026,steel)
+    R([x-.435,.85,d],[x+.435,.85,d],.013,steel)
+   }
+   R([w,.18,z-.99],[w,.58,z+.98],.023,steel)
+   R([w,.58,z-.99],[w,.18,z+.98],.023,steel)
+   R([w,.94,z-.6],[w,.94,z+.64],.022,steel)
+   for(let j=-3;j<=3;j++)R([w,.61,z+j*.2],[w,.94,z+j*.2],.009,steel)
+  }
+  if(k===0){
+   R([x,.62,z-.99],[x,2.06,z-.99],.018,steel);R([x-.2,2.06,z-.99],[x+.2,2.06,z-.99],.016,steel)
+   B(x-.16,1.88,z-.99,.135,.28,.074,0xb9c6bb)
+   R([x-.16,1.76,z-.99],[x-.16,.91,z-.65],.006,steel)
+  }
+  // Caged emergency lamp on the wall
+  let j=t*1.953
+  B(j,2.22,z+1.33,.2,.36,.21,dark)
+  S(j-t*.102,2.22,z+1.33,.09,.149,.085,red)
+  for(let n=-1;n<2;n++)B(j-t*.14,2.22+n*.085,z+1.33,.14,.012,.177,steel)
+  glow(j-t*.27,2.2,z+1.33,0xff2919,1.96,.89)
+ }
+ for(let i=0;i<75;i++)B((rand()-.5)*4,.008,rand()*26-13,.21,.006,.29,rand()>.6?cloth:steel,rand()*PI)
+ for(let i=0;i<10;i++){let x=rand()*2.4-1.2,z=rand()*20-11,y=3
   for(let j=0;j<7;j++){let yy=3-Math.sin((j+1)*PI/7)*(.38+i*.09);R([x,y,z],[x+.06,yy,z+.21],.016,ink);x+=.06;z+=.21;y=yy}}
  B(0,1.32,-13.69,2.72,2.64,.31,dark)
  for(let s of [-1,1]){B(s*.57,1.23,-13.51,1.11,2.46,.06,steel);B(s*1.25,1.29,-13.42,.12,2.58,.14,0xadb3a7)}
@@ -199,75 +300,46 @@ function build(f){
  finish()
  const dust=new T.BufferGeometry();dust.setAttribute('position',new T.Float32BufferAttribute(Array.from({length:1400},()=>[(rand()-.5)*13,rand()*3.1,rand()*27-13]).flat(),3))
  shadows=new T.Points(dust,new T.PointsMaterial({size:.019,color:0xabded6,transparent:true,opacity:.35}));world.add(shadows)
- hunter=actor(true);friend=actor(false);friend.visible=f===4;friend.position.set(6.46,0,-8.99);friend.rotation.y=-PI/2
+ contactMap();hunter=actor(true);friend=actor(false);friend.visible=f===4;friend.position.set(6.46,0,-8.99);friend.rotation.y=-PI/2
 }
+// Camera-facing photographic actors, depth-tested against the architecture.
 function actor(boss){
  const group=new T.Group();world.add(group)
- const body=batch(group),{box:B,ball:S,rod:R}=body,skin=boss?0x989585:0xd69b76,top=boss?0x9a1824:0xe6ece5
- S(0,1.22,0,.263,.408,.158,top);B(0,1.14,0,.425,.45,.277,top);S(0,.924,0,.231,.172,.156,dark)
- R([0,1.44,0],[0,1.73,.03],.095,skin)
- for(let s of [-1,1]){
-  R([s*.12,1.56,.084],[s*.042,1.43,.164],.043,boss?0x513a40:0xa5bfbd)
-  if(boss){
-   for(let i=0;i<3;i++){
-    let a=s*(.41+i*.19)
-    R([s*.15,1.36,0],[a,1.93-i*.27,-.28],.039,ink)
-    R([a,1.93-i*.27,-.28],[a*1.28,1.69-i*.3,-.18],.024,ink)
-    R([a*1.28,1.69-i*.3,-.18],[a*1.13,1.53-i*.3,.095],.011,skin)
-   }
-  }
- }
- for(let i=0;i<4;i++)S(0,1.36-.107*i,.16,.013,.014,.011,steel)
- body.finish()
- const head=batch(group),H=head.ball;head.root.position.set(0,1.782,.042)
- H(0,0,0,.176,.229,.175,skin);H(0,-.086,.037,.147,.132,.146,skin)
- H(0,.137,-.035,.192,boss?.176:.132,.192,ink)
- for(let s of [-1,1]){
-  H(.17*s,-.032,0,.031,.055,.031,skin)
-  H(s*.078,-.021,.158,.042,boss?.041:.015,.019,ink)
-  H(s*.077,-.024,.173,.013,boss?.012:.013,.009,boss?red:ink)
-  head.rod([s*.039,.019,.165],[s*.116,.038,.149],.011,ink)
- }
- H(0,-.069,.174,.024,.034,.021,skin)
- H(0,-.134,.159,boss?.095:.046,boss?.077:.009,.021,boss?0x0b0005:0x764443)
- if(boss)for(let i=-3;i<=3;i++)head.rod([i*.019,-.088,.179],[i*.018,-.121-rand()*.036,.18],.007,cloth)
- for(let j=0;j<(boss?50:16);j++){
-  let a=j*2.4,x=Math.cos(a)*.149,z=Math.sin(a)*.148
-  H(x,.14+rand()*.073,z-.024,.058,boss?.1:.065,.054,ink)
-  if(boss)head.rod([x,.17,z],[x*1.31,.033-rand()*.138,z*1.32],.018,ink)
- }
- head.finish();group.head=head.root
- group.arms=[];group.legs=[]
- for(let s of [-1,1]){
-  const a=batch(group),l=batch(group)
-  a.root.position.set(.238*s,1.462,0);l.root.position.set(s*.115,.92,0)
-  a.rod([0,.04,0],[s*.069,-.23,0],.093,top)
-  let len=boss?1.03:.62
-  a.rod([s*.052,-.18,0],[s*.124,-len*.59,0],.061,skin)
-  a.rod([s*.124,-len*.59,0],[s*.1,-len,.084],.048,skin)
-  a.ball(s*.1,-len,.084,.062,.088,.046,skin)
-  if(boss)for(let k=-2;k<3;k++)a.rod([s*.1+k*.024,-len,.084],[s*.084+k*.042,-len-.156-rand()*.136,.15],.01,skin)
-  l.rod([0,0,0],[.027*s,-.436,.022],.094,dark)
-  l.rod([.027*s,-.436,.022],[.046*s,-.83,0],.07,dark)
-  l.ball(.046*s,-.847,.042,.088,.075,.16,ink)
-  group.arms.push(a.finish());group.legs.push(l.finish())
- }
+ const height=boss?2.43:1.77
+ const tex=boss?art.boss:art.friend
+ const uniforms={...lights,portrait:{value:tex},stunned:{value:0},isHunter:{value:boss?1:0}}
+ const mat=new T.ShaderMaterial({side:T.DoubleSide,uniforms,
+ vertexShader:`varying vec2 tc;varying vec3 pos;
+ void main(){tc=uv;pos=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);}`,
+ fragmentShader:`uniform sampler2D portrait;
+ uniform float light,flash,stunned,isHunter,time;
+ uniform vec3 tone,torch,eye;
+ varying vec2 tc;varying vec3 pos;
+ void main(){
+  vec4 pixel=texture2D(portrait,tc);
+  if(pixel.a<.55)discard;
+  vec3 ray=pos-eye;float dist=length(ray);
+  float lamp=.5-.5*cos(pos.z*1.0472);
+  float beam=pow(max(0.,dot(normalize(ray),torch)),10.)/(1.+dist*dist*.018);
+  vec3 illum=(.33+.51*lamp)*mix(vec3(1.),tone,.51)+vec3(1.,.98,.87)*(.74*beam+flash);
+  vec3 color=pixel.rgb*illum*(.66+.34*smoothstep(.01,.36,tc.y));
+  color*=mix(1.,1.15,isHunter);
+  color+=vec3(.21,.57,.68)*stunned;
+  color=mix(color,vec3(.02,.052,.055)+tone*.133,1.-exp(-dist*dist*.0033));
+  gl_FragColor=vec4(color*light,1.);
+ }`})
+ const shape=new T.Mesh(new T.PlaneGeometry(height*(boss?2/3:.5),height),mat)
+ shape.position.y=height*.5-(boss?.017:.009)
+ group.add(shape)
  const blob=document.createElement('canvas');blob.width=blob.height=64
  const pen=blob.getContext('2d'),shade=pen.createRadialGradient(32,32,3,32,32,32)
- shade.addColorStop(0,'#000d');shade.addColorStop(1,'#0000');pen.fillStyle=shade;pen.fillRect(0,0,64,64)
- const shadow=new T.Mesh(new T.PlaneGeometry(1.35,1.03),new T.MeshBasicMaterial({map:new T.CanvasTexture(blob),transparent:true,depthWrite:false}))
- shadow.rotation.x=-PI/2;group.add(shadow)
- group.scale.setScalar(boss?1.19:.84)
+ shade.addColorStop(0,'#000f');shade.addColorStop(.36,'#000b');shade.addColorStop(1,'#0000');pen.fillStyle=shade;pen.fillRect(0,0,64,64)
+ const shadow=new T.Mesh(new T.PlaneGeometry(1.25,1.53),new T.MeshBasicMaterial({map:new T.CanvasTexture(blob),transparent:true,depthWrite:false}))
+ shadow.rotation.x=-PI/2;shadow.position.y=.017;group.add(shadow)
  group.animate=(t,moving,stun)=>{
-  group.head.rotation.x=stun?-.86:boss?.34+Math.sin(t*3)*.09:.05
-  group.head.rotation.z=boss?.27*Math.sin(t*1.98):.07
-  for(let j=0;j<2;j++){
-   let swing=(j?1:-1)*Math.sin(t*7)*moving*.52
-   group.arms[j].rotation.x=stun?-1.4:.06-swing*.8+(boss?-.2:.04)
-   group.legs[j].rotation.x=swing
-  }
-  group.position.y=.018+.013*Math.sin(t*3)+Math.abs(Math.sin(t*7))*.041*moving
-  shadow.position.y=(.014-group.position.y)/group.scale.y
+  group.rotation.y=Math.atan2(camera.position.x-group.position.x,camera.position.z-group.position.z)
+  uniforms.stunned.value=stun?.68+.17*Math.sin(t*4):0
+  shape.position.y=height*.5-(boss?.017:.009)+(boss&&!stun?.022+.017*Math.sin(t*3):0)
  }
  return group
 }
@@ -289,5 +361,12 @@ function render(t,p,stun,moving,level,reduce){
  shadows.position.y=Math.sin(t)*.08
  hunter.animate(t,moving,stun>0);friend.animate(t,friend.walking?1:0,false)
  for(let o of objects)o.halo.material.opacity=.5+.22*Math.sin(t*3)
+ lights.eye.value.copy(camera.position)
+ mirror.position.copy(camera.position);mirror.position.y*=-1
+ mirror.rotation.set(-camera.rotation.x,camera.rotation.y,-camera.rotation.z)
+ mirror.projectionMatrix.copy(camera.projectionMatrix)
+ lights.reflection.value=null
+ renderer.setRenderTarget(reflected);renderer.render(scene,mirror)
+ renderer.setRenderTarget(null);lights.reflection.value=reflected.texture
  renderer.render(scene,camera)
 }
