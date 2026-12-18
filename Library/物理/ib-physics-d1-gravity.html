@@ -1,0 +1,182 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IB 物理 D.1 · 引力场与轨道能量</title>
+<style>
+:root{--background:#f2f8ff;--foreground:#183455;--viz-series-1:#0065ad;--viz-series-2:#b84012;--viz-series-3:#7045a3}
+body{margin:auto;padding:3vw 4vw 6vw;max-width:840px;color:var(--foreground);font:16px/1.8 system-ui,"PingFang SC",sans-serif}h1,h2{line-height:1.35}h1{font-size:clamp(25px,4vw,38px)}h2{margin-top:2em}h3{margin:0 0 .6em}
+.tabular-nums{background:var(--background);padding:clamp(10px,2vw,24px);font-size:14px;font-variant-numeric:tabular-nums;border-radius:14px}
+.viz-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:9px 0}
+button,summary{font:inherit;cursor:pointer;color:var(--viz-series-1)}button{border:1px solid #a2bed6;border-radius:8px;background:white;min-height:44px;padding:6px 12px}button[aria-pressed=true],button:hover{background:var(--foreground);color:white}
+input{width:100%;accent-color:var(--viz-series-1);height:26px;margin:0}hr{border:0;border-top:1px solid #ccdcec}.text-small{font-size:13px}.cursor-interaction{cursor:grab}summary{font-weight:bold}details{margin:1em 0}b{color:#0065ad}
+</style>
+<h1>IB 物理 D.1　引力场与轨道能量</h1>
+<p>卫星升到更高的圆轨道，为什么反而变慢了？先选低轨，再选高轨。看三条曲线上的点分别往哪边移动。</p><div id="d1gravity" class="tabular-nums">
+<style>
+#d1gravity .pair{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#d1gravity .pair>div{flex:1 1 265px;min-width:0}
+#d1gravity svg{display:block;width:100%;touch-action:pan-y}
+#d1gravity .read{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;margin:6px 0}
+</style>
+<h3>圆轨道 · 1 kg 卫星</h3>
+<div class="pair">
+<div>
+<svg viewBox="0 0 310 300" role="img" aria-label="向内的引力场线、同心等势线和沿切线运动的卫星" class="cursor-interaction">
+<defs><radialGradient id="dplanet" cx=".3" cy=".25" r=".8"><stop stop-color="var(--background)"/><stop offset=".65" stop-color="var(--viz-series-1)"/><stop offset="1" stop-color="var(--foreground)"/></radialGradient></defs>
+<g transform="translate(155 150)">
+<g id="field" stroke="currentColor" fill="none" opacity=".23"></g>
+<circle r="28" fill="url(#dplanet)"/>
+<circle r="2" fill="currentColor"/>
+<circle id="orbit" fill="none" stroke="var(--viz-series-1)" stroke-width="1.6"/>
+<g id="rot">
+<path id="radius" stroke="currentColor" stroke-dasharray="3 3"/>
+<g id="sat">
+<path d="M0 0V-44m-5 7 5-7 5 7" stroke="var(--viz-series-1)" stroke-width="2.5" fill="none" id="speed"/>
+<path d="M0 0H-30m6-4-6 4 6 4" stroke="var(--viz-series-2)" stroke-width="2.5" fill="none"/>
+<path d="M-4-17h8v34h-8z" fill="var(--viz-series-1)"/>
+<rect x="-6" y="-6" width="12" height="12" rx="3" fill="var(--foreground)"/>
+</g></g></g></svg>
+<div class="viz-row"><button class="btn" id="pause">暂停</button><span style="color:var(--viz-series-1)">切向速度</span><span style="color:var(--viz-series-2)">向心引力</span></div>
+</div>
+<div>
+<div>能量 / J</div>
+<svg viewBox="0 0 310 244" role="img" aria-label="圆轨道动能、势能和总能量随半径的变化" class="cursor-interaction"><g id="axes"></g><g id="points"></g></svg>
+<div id="energy" class="read" aria-live="polite"></div>
+</div></div>
+<label class="form-label">距星心 r　<strong id="rv"></strong><input type="range" class="form-range" min="150" max="450" step="5" value="200"></label>
+<div class="viz-row"><button class="btn" id="low">低轨 200 m</button><button class="btn" id="high">高轨 400 m</button></div>
+<hr>
+<div class="read" id="values"></div>
+<div class="read" id="more"></div>
+<div class="text-small text-muted">虚拟星球 · 半径 100 m · GM 为 40 000 m³/s² · 箭头示方向 · 时间加速 20 倍</div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('d1gravity'),q=s=>root.querySelector(s),slider=q('input'),sv=root.querySelectorAll('svg'),C=i=>'var(--viz-series-'+i+')'
+let r=200,a=-36,run=!matchMedia('(prefers-reduced-motion: reduce)').matches
+const X=t=>45+(t-150)*.8,Y=v=>88-v*.46
+let grid='',field=''
+for(let i=0;i<12;i++)field+='<path transform="rotate('+i*30+')" d="M140 0H29 M92 -4L84 0L92 4 M54 -4L46 0L54 4"/>'
+for(let i=150;i<=450;i+=50){
+field+='<circle r="'+i*.28+'" stroke-dasharray="2 4"/>'
+grid+='<text x="'+X(i)+'" y="228" text-anchor="middle">'+i+'</text>'}
+q('#field').innerHTML=field
+for(let i=-200;i<=100;i+=100)grid+='<path stroke="currentColor" opacity="'+(i?.14:.6)+'" d="M45 '+Y(i)+'h240"/><text x="39" y="'+(Y(i)+4)+'" text-anchor="end">'+i+'</text>'
+grid+='<text x="289" y="105">r/m</text>'
+const coeff=[20000,-40000,-20000]
+coeff.forEach((k,j)=>{
+let d=''
+for(let t=150;t<=450;t++)d+=(t===150?'M':'L')+X(t)+' '+Y(k/t)
+grid+='<path fill="none" stroke="'+C(j+1)+'" stroke-width="2.3" d="'+d+'" stroke-dasharray="'+['none','7 3','2 2'][j]+'"/>'})
+q('#axes').innerHTML='<g fill="currentColor" font-size="12">'+grid+'</g>'
+function draw(){
+r=+slider.value
+q('#rv').textContent=r+' m'
+q('#orbit').setAttribute('r',r*.28)
+q('#sat').setAttribute('transform','translate('+r*.28+' 0)')
+q('#radius').setAttribute('d','M0 0H'+r*.28)
+q('#points').innerHTML='<path stroke="currentColor" opacity=".45" d="M'+X(r)+' 15V214"/>'+coeff.map((k,j)=>'<circle r="4.5" cx="'+X(r)+'" cy="'+Y(k/r)+'" fill="'+C(j+1)+'"/>').join('')
+q('#energy').innerHTML=coeff.map((k,j)=>'<span style="color:'+C(j+1)+'">'+['动能','势能','总能量'][j]+' '+(k/r).toFixed(1)+'</span>').join('')
+let v=Math.sqrt(40000/r),g=40000/r**2
+q('#values').innerHTML='<span>速率 '+v.toFixed(2)+' m/s</span><span>周期 '+(2*Math.PI*r/v).toFixed(1)+' s</span><span>引力 '+g.toFixed(2)+' N</span>'
+q('#more').innerHTML='<span>场强 '+g.toFixed(2)+' N/kg</span><span>引力势 '+(-40000/r).toFixed(1)+' J/kg</span>'
+q('#pause').textContent=run?'暂停':'播放'
+}
+function save(){window.openai?.setWidgetState?.({modelContent:{radius:r},privateContent:{run}})?.catch(()=>{})}
+function restore(s){let x=s?.modelContent?.radius;if(x>=150&&x<=450)slider.value=x;if(typeof s?.privateContent?.run==='boolean')run=s.privateContent.run;draw()}
+slider.oninput=draw;slider.onchange=save
+q('#pause').onclick=()=>{run=!run;draw();save()}
+function set(x){slider.value=x;draw();save()}
+q('#low').onclick=()=>set(200);q('#high').onclick=()=>set(400)
+sv.forEach((s,i)=>{
+function move(e){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse())
+slider.value=i?150+(p.x-45)/.8:Math.hypot(p.x-155,p.y-150)/.28
+if(!i)a=Math.atan2(p.y-150,p.x-155)*180/Math.PI
+draw()}
+s.onpointerdown=e=>{s.setPointerCapture(e.pointerId);move(e)}
+s.onpointermove=e=>{if(s.hasPointerCapture(e.pointerId))move(e)}
+s.onlostpointercapture=save})
+restore(window.openai?.widgetState)
+window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState)})
+let last=performance.now()
+function frame(t){if(run&&!sv[0].hasPointerCapture?.(1))a-=Math.min(60,t-last)*.02*Math.sqrt(40000/r**3)*180/Math.PI
+last=t;q('#rot').setAttribute('transform','rotate('+a+')');requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+})()
+</script>
+
+<h2>升轨时，能量去了哪里？</h2>
+<p>从 200 m 到 400 m，势能从 −200 J 升到 −100 J，增加了 100 J。其中 50 J 来自动能的减少，另外 50 J 由发动机提供。<b>总能量增加，速率却下降。</b>滑块比较两个稳定圆轨道，省略了点火和转移过程。</p>
+<details open><summary>引力、场强和引力势怎么区分？</summary>
+<p>r 从星心量起。M 是星球质量，m 是卫星质量，G 是万有引力常量。引力大小 F = GMm/r²，除以 m 就得到场强大小 g = GM/r²（N/kg）。场线指向星心。距离加倍，场强只剩四分之一。</p>
+<p>规定无穷远处势能为零。要把卫星缓慢移到无穷远，外力要做正功，所以有限距离处的势能 U = −GMm/r 为负。每千克的势能就是引力势 V = U/m = −GM/r（J/kg）。虚线圆是等势面的截面，沿圆移动时引力不做功。</p></details>
+<details><summary>推导圆轨道的三条能量曲线</summary><p>卫星沿切线飞行，引力不断改变速度方向。由 GMm/r² = mv²/r 得 v = √(GM/r)。代入 K = mv²/2 得动能 K = GMm/(2r)。加上势能 U 得总机械能 E = −GMm/(2r)。只有圆轨道上始终满足 E = −K = U/2。</p></details>
+<details><summary>引力做功和发动机做功有什么不同？</summary><p>ΔU = GMm(1/r₁ − 1/r₂)，引力做功为 −ΔU。若只有引力和发动机推力，发动机做功等于 ΔE。两端均为圆轨道时，ΔE = ΔU/2。</p><p>反过来看，从高轨切回低轨。微弱阻力使总机械能逐渐减少。下降时释放的势能一部分耗散为热，剩余部分使动能增加。阻力瞬间使卫星减速，但长期下降后的近圆轨道速率更高。</p></details>
+<h2>多快才能逃逸？</h2><p>先看椭圆，再选临界速度。注意卫星远离星球时，动能怎样变化，总能量又怎样变化。</p><div id="d1escape" class="tabular-nums">
+<h3>同一地点 · 四种发射速度</h3>
+<div class="text-small text-muted">起点距星心 200 m，沿切线发射 · 1 kg</div>
+<div class="viz-row" id="choices">
+<button class="btn">圆 14.14</button><button class="btn">椭圆 17.32</button><button class="btn">临界 20</button><button class="btn">超速 22</button><span>m/s</span>
+</div>
+<svg role="img" aria-label="卫星从星球左侧向上发射，轨道随初速变化" viewBox="0 0 360 244" style="width:100%;display:block;max-width:540px;margin:auto">
+<g transform="translate(110 122)">
+<path id="trail" fill="none" stroke="var(--viz-series-1)" stroke-width="1.8" stroke-dasharray="5 3"/>
+<g id="areas" fill="var(--viz-series-2)" opacity=".28"></g>
+<circle r="27" fill="var(--viz-series-1)" opacity=".2"/>
+<circle r="4" fill="var(--viz-series-1)"/>
+<text fill="currentColor" y="18" text-anchor="middle" font-size="13">星球</text>
+<path id="ray" stroke="currentColor" opacity=".55"/>
+<circle cx="-54" r="4" fill="currentColor"/>
+<text x="-64" y="5" text-anchor="end" fill="currentColor" font-size="13">起点</text>
+<circle id="dot" r="6" fill="var(--viz-series-2)"/>
+</g></svg>
+<div class="viz-row"><button class="btn" id="go">暂停</button><button class="btn" id="again">重新发射</button><strong id="kind" aria-live="polite"></strong></div>
+<div id="motion" class="viz-row"></div>
+<div id="balance" class="viz-row"></div>
+<div id="note" class="text-small text-muted"></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('d1escape'),q=s=>root.querySelector(s),buttons=[...root.querySelectorAll('#choices button')]
+let mode=1,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,u=0,e,total,last=performance.now()
+function pos(f){let r=54*(1+e)/(1+e*Math.cos(f));return [-r*Math.cos(f),-r*Math.sin(f)]}
+function segment(a,b){let d='M'+pos(a);for(let i=1;i<=240;i++)d+='L'+pos(a+(b-a)*i/240);return d}
+function draw(){
+let [x,y]=pos(u),r=Math.hypot(x,y)/.27,k=total+40000/r
+q('#dot').setAttribute('cx',x);q('#dot').setAttribute('cy',y)
+q('#ray').setAttribute('d','M0 0L'+x+' '+y)
+q('#motion').innerHTML='<span>距星心 '+r.toFixed(0)+' m</span><span>速率 '+Math.sqrt(2*k).toFixed(2)+' m/s</span>'
+q('#balance').innerHTML='<span>动能 '+k.toFixed(1)+' J</span><span>势能 −'+(40000/r).toFixed(1)+' J</span>'
+q('#go').textContent=run?'暂停':'播放'
+}
+function start(i){
+mode=i;u=0;e=[0,.5,1,1.42][i];total=[-100,-50,0,42][i]
+buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+q('#kind').textContent=['圆','椭圆','抛物线','双曲线'][i]+' · 总能量 '+total+' J'
+q('#trail').setAttribute('d',segment(0,e<1?2*Math.PI:Math.acos(-1/e)-.08))
+let areas=''
+if(i===1){
+for(let a of [0,Math.PI]){
+let b=a;for(let j=0;j<1000;j++)b+=.0006*Math.sqrt(1+e)*(54/Math.hypot(...pos(b)))**2
+areas+='<path d="'+segment(a,b)+'L0 0Z"/>'}}
+q('#areas').innerHTML=areas
+q('#note').textContent=i===1?'两块阴影各扫过约 8.49 s · 面积相等':i>1?'轨迹延伸至画面外 · 出画后循环演示':'引力与速度垂直 · 速率恒定'
+draw()}
+function save(){window.openai?.setWidgetState?.({modelContent:{launch:mode},privateContent:{run}})?.catch(()=>{})}
+function restore(s){let i=s?.modelContent?.launch;if(typeof s?.privateContent?.run==='boolean')run=s.privateContent.run;start([0,1,2,3].includes(i)?i:1)}
+buttons.forEach((b,i)=>b.onclick=()=>{run=true;start(i);save()})
+q('#again').onclick=()=>{run=true;start(mode);save()}
+q('#go').onclick=()=>{run=!run;draw();save()}
+restore(window.openai?.widgetState)
+window.addEventListener('openai:set_globals',ev=>{if(ev.detail?.globals?.widgetState)restore(ev.detail.globals.widgetState)})
+function frame(t){
+if(run){let h=Math.min(60,t-last)*.0016/20
+for(let j=0;j<20;j++)u+=h*Math.sqrt(1+e)*(54/Math.hypot(...pos(u)))**2
+if(e>=1&&pos(u)[1]<-125)u=0
+draw()}last=t;requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+})()
+</script>
+
+<p>起点势能为 −200 J。速度达到 20 m/s 时，动能刚好是 200 J。两者相加为零，卫星到无穷远时速率趋近零。由 mv²/2 = GMm/r 得逃逸速度 <b>vₑ = √(2GM/r)</b>，是当地圆轨道速率的 √2 倍。</p>
+<p>只有引力做功时，动能与势能互相转化，总机械能守恒。图中总能量为负对应圆或椭圆，为零对应抛物线，为正对应双曲线。显示的初速经过四舍五入。</p>
+<h2>开普勒三定律</h2><ol><li>星球在椭圆的一个焦点上。</li><li>相同时间内，星球与卫星的连线扫过相同面积。对比两片阴影，近星点附近的卫星跑得更快。</li><li>绕同一星球时，周期 T 和半长轴 a 满足 T² = 4π²a³/(GM)。圆轨道中 a = r，半径加倍，周期变为原来的约 2.83 倍。</li></ol>
+<h2>自测</h2><p>一颗圆轨道卫星的动能为 300 J。它的势能和总能量是多少？逃逸至少还需要多少能量？如果移到半径加倍的圆轨道，动能是多少？</p>
+<details><summary>做完再核对</summary><p>U = −2K = −600 J，E = K + U = −300 J。刚好逃逸需要把 E 提高到零，还需 300 J。圆轨道动能与半径成反比，所以新动能为 150 J。</p></details></html>
