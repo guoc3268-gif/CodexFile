@@ -21,6 +21,8 @@
 
 ## 文件导航
 
+- [雅思 IELTS 写作 · 题型与写法（详细版）](Library/IELTS/Writing/01-writing-guide.png)
+- [雅思 IELTS 写作 · 考场速记（示例版）](Library/IELTS/Writing/02-exam-review.png)
 - [英语演讲/12.9 英语演讲组1.m4a](Library/%E8%8B%B1%E8%AF%AD%E6%BC%94%E8%AE%B2/12.9%20%E8%8B%B1%E8%AF%AD%E6%BC%94%E8%AE%B2%E7%BB%841.m4a)
 - [英语演讲/12.9 英语演讲组3.m4a](Library/%E8%8B%B1%E8%AF%AD%E6%BC%94%E8%AE%B2/12.9%20%E8%8B%B1%E8%AF%AD%E6%BC%94%E8%AE%B2%E7%BB%843.m4a)
 - [英语演讲/12.9英语演讲组2.m4a](Library/%E8%8B%B1%E8%AF%AD%E6%BC%94%E8%AE%B2/12.9%E8%8B%B1%E8%AF%AD%E6%BC%94%E8%AE%B2%E7%BB%842.m4a)
