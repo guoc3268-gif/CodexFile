@@ -21,6 +21,8 @@
 
 ## 文件导航
 
+- [数学 · 定积分与面积全解（IB Math AA HL）](Library/%E6%95%B0%E5%AD%A6/math/6-definite-integrals-and-area/README.md) · [下载 PDF](Library/%E6%95%B0%E5%AD%A6/math/6-definite-integrals-and-area/calculus.pdf?raw=true)
+
 - [雅思 IELTS 写作 · 题型与写法（详细版）](Library/IELTS/Writing/01-writing-guide.png)
 - [雅思 IELTS 写作 · 考场速记（示例版）](Library/IELTS/Writing/02-exam-review.png)
 - [英语演讲 · The Boy in the Striped Pajamas 第 16–18 章（动画版 PPT）](Library/%E8%8B%B1%E8%AF%AD%E6%BC%94%E8%AE%B2/Chapters_16-18_Cinematic.pptx?raw=true)
