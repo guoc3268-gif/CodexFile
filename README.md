@@ -36,6 +36,7 @@
 - [模板/Word示例.docx](Library/%E6%A8%A1%E6%9D%BF/Word%E7%A4%BA%E4%BE%8B.docx)
 - [运动安全/downhill-mtb-safety](Library/%E8%BF%90%E5%8A%A8%E5%AE%89%E5%85%A8/downhill-mtb-safety)
 - [经济/ib-economics](Library/%E7%BB%8F%E6%B5%8E/ib-economics)
+- [物理/IB Physics HL A.1–A.4 力学精讲（视频、53 页讲义与字幕）](Library/%E7%89%A9%E7%90%86/IB-Mechanics-Video/)
 - [物理/IB D.1 引力场与轨道能量（交互模型）](Library/%E7%89%A9%E7%90%86/ib-physics-d1-gravity.html?raw=true)
 - [物理/ib-physics-a4-b14-flywheel-pull](Library/%E7%89%A9%E7%90%86/ib-physics-a4-b14-flywheel-pull)
 - [物理/ib-physics-a4-b6-wheel-slip](Library/%E7%89%A9%E7%90%86/ib-physics-a4-b6-wheel-slip)
